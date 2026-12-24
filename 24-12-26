@@ -1,0 +1,5407 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/luckyjunghare881/Python_Practice-/blob/main/24-12-26\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "Wf5KrEb6vrkR",
+      "metadata": {
+        "id": "Wf5KrEb6vrkR"
+      },
+      "source": [
+        "# Basic Python code\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "Ev3KYPhUBXeg",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Ev3KYPhUBXeg",
+        "outputId": "ad33865f-851e-4038-c413-21ae3d130555"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "enter the value a :12\n",
+            "enter the value b :12\n",
+            "enter the value c :1\n"
+          ]
+        }
+      ],
+      "source": [
+        "a = int(input(\"enter the value a :\"))\n",
+        "b = int(input(\"enter the value b :\"))\n",
+        "c = int(input(\"enter the value c :\"))"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "P6QQi7ZfB0iL",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "P6QQi7ZfB0iL",
+        "outputId": "a8b31827-c2e0-4737-af52-709d0a58d6d7"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "0\n"
+          ]
+        }
+      ],
+      "source": [
+        "d = a*(a>b and a > c)+b*(b>a and b>c)+c*(c>a and c>b)  # 12 * (false + True) + 12 * (false + True) + 1 * (false + false)\n",
+        "                                                       # 12*0 + 12*0 +1*0 = 0\n",
+        "print(d)"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "u5kSYnw9Byz6",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "u5kSYnw9Byz6",
+        "outputId": "31dd0090-c0b5-4ad0-c499-825b03656a99"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "enter the user anme lucky\n",
+            "enter the pass word 12345\n"
+          ]
+        }
+      ],
+      "source": [
+        "username = input(\"enter the user anme \")\n",
+        "passward = int(input(\"enter the pass word \"))\n",
+        "userid = \"lucky\"\n",
+        "passid = 1234"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "5YSRYreqE13w",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "collapsed": true,
+        "id": "5YSRYreqE13w",
+        "outputId": "31515412-c4e8-4419-b751-3379ef742c1a"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "login failed \n"
+          ]
+        }
+      ],
+      "source": [
+        "s = \"success\"*(username == userid and passward == passid) or \"login failed \"\n",
+        "print(s)"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "Ll6g-yfoT2X9",
+      "metadata": {
+        "id": "Ll6g-yfoT2X9"
+      },
+      "source": [
+        "## Day 2 :- String Operations"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "j5DvzsmcbHkV",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "j5DvzsmcbHkV",
+        "outputId": "417f5eea-94ba-4c63-faae-d79694da1bcd"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "5\n",
+            "u\n",
+            "L\n",
+            "y\n",
+            "Luck\n",
+            "L\n",
+            "ky\n",
+            "Luc\n",
+            "ykcuL\n"
+          ]
+        }
+      ],
+      "source": [
+        "name = \"Lucky\"\n",
+        "\n",
+        "''' Find string length\n",
+        "len() tells you how many characters are in a string. '''\n",
+        "\n",
+        "print(len(name)) # Output = 5\n",
+        "\n",
+        "''' Access characters\n",
+        "Python starts counting from 0. '''\n",
+        "print(name[1]) # output = u\n",
+        "print(name[0])  # Output = L\n",
+        "print(name[-1]) # Output = y\n",
+        "\n",
+        "'''Slice strings\n",
+        "Slicing gets a part of a string. The end index is not included.'''\n",
+        "print(name[0:4])  # Output = Luck\n",
+        "print(name[0])   #  Output = L\n",
+        "print(name[3:])  # Output = ky\n",
+        "print(name[:3])  # Output = Luc\n",
+        "print(name[::-1]) # Output = ykcuL"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "syMcEmFBlNvL",
+      "metadata": {
+        "id": "syMcEmFBlNvL"
+      },
+      "source": [
+        "### Q. Find the String is Exist or Not Exist in variable"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "WjCMwZedljY2",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "WjCMwZedljY2",
+        "outputId": "c2efe7bb-f1a4-4c7b-84c9-f6ba60e6208e"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Exist\n"
+          ]
+        }
+      ],
+      "source": [
+        "text = \"Python is easy. Python is powerful.\"\n",
+        "\n",
+        "\n",
+        "#print (\"Exist\" * (text.find(\"powerful\") != -1) or \"Not Exist\")\n",
+        "\n",
+        "print([\"Not Exist\", \"Exist\"][text.find(\"powerful\") != -1])"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "9z1z4rKzw8tP",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "9z1z4rKzw8tP",
+        "outputId": "0c9ca342-8082-4c9d-d122-f2d7aea78684"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Palindrome\n"
+          ]
+        }
+      ],
+      "source": [
+        "text = \"MAM\"\n",
+        "result = \"Palindrome\"*(text == text[::-1]) or \"Not Palindrome\"\n",
+        "print(result)"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "2m4nV6aZhUu5",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "2m4nV6aZhUu5",
+        "outputId": "4d7e881b-4969-4e43-f471-a0d694fd5418"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "python is easy. python is powerfull.\n"
+          ]
+        }
+      ],
+      "source": [
+        "text = \"Python is easy. Python is powerfull.\"\n",
+        "print((text.find(\"powerfull\") != -1) and text.lower())"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "rYrqOkHN8XOS",
+      "metadata": {
+        "id": "rYrqOkHN8XOS"
+      },
+      "source": [
+        "1. Comments & Print\n",
+        "Python\n",
+        "# Write a program to print your name, college name and course using:\n",
+        "# a) Single line comment\n",
+        "# b) Multi-line comment (using #)\n",
+        "# c) Docstring"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "nXWnVwYN8jaK",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 53
+        },
+        "id": "nXWnVwYN8jaK",
+        "outputId": "31b647b3-e99d-4563-a9d3-e61bab7d56a1"
+      },
+      "outputs": [
+        {
+          "data": {
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "string"
+            },
+            "text/plain": [
+              "'Lucky Junghare,  LNCT, Full Stack Data Scince with Gen and Agentic AI '"
+            ]
+          },
+          "execution_count": 5,
+          "metadata": {},
+          "output_type": "execute_result"
+        }
+      ],
+      "source": [
+        "Name = \"Lucky Junghare,  LNCT, Full Stack Data Scince with Gen and Agentic AI \"   # Lucky Junghare,  LNCT, Full Stack Data Scince with Gen and Agentic AI\n",
+        "Name"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "sdDI5O2C9H3-",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 70
+        },
+        "id": "sdDI5O2C9H3-",
+        "outputId": "142f0af2-9989-4738-e820-d15cd4b94f0c"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Lucky Junghare\n",
+            "Lakshmi Narain College of Technology \n"
+          ]
+        },
+        {
+          "data": {
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "string"
+            },
+            "text/plain": [
+              "'Full Stack Data Scince with Gen and Agentic AI'"
+            ]
+          },
+          "execution_count": 10,
+          "metadata": {},
+          "output_type": "execute_result"
+        }
+      ],
+      "source": [
+        "name = \"Lucky Junghare\" # Lucky Junghare\n",
+        "college = \"Lakshmi Narain College of Technology \" # Lakshmi Narain College of Technology\n",
+        "course = \"Full Stack Data Scince with Gen and Agentic AI\" # Full Stack Data Scince with Gen and Agentic AI\n",
+        "print(name)\n",
+        "print(college)\n",
+        "course"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "_mSt1HNk9fH9",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "_mSt1HNk9fH9",
+        "outputId": "a2aff31e-c766-47d5-e41c-6f76b3a3615a"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Course: B.Tech in Computer Science\n"
+          ]
+        }
+      ],
+      "source": [
+        "'''c) Docstring:\n",
+        "This multi-line string acts as a docstring/comment\n",
+        "to describe the final output, which is the course name.'''\n",
+        "\n",
+        "print(\"Course: B.Tech in Computer Science\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "ZXNMZgaL_vXS",
+      "metadata": {
+        "id": "ZXNMZgaL_vXS"
+      },
+      "source": [
+        "2. Indentation Practice\n",
+        "Python\n",
+        "# Correct the indentation in the following code:\n",
+        "if True:\n",
+        "print(\"Hello World\")\n",
+        "print(\"Welcome to Python\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "z_KCZZJJ_yTV",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "z_KCZZJJ_yTV",
+        "outputId": "6b8e4b71-90ee-489d-9377-1fe003339d53"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Hello World\n",
+            "Wellcome to Python\n"
+          ]
+        }
+      ],
+      "source": [
+        "if True:\n",
+        "  print(\"Hello World\") # indentation not follow this line after if statements next line must to be follow the indentation and after that no matter\n",
+        "print(\"Wellcome to Python\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "QB9Bk-ftA9ik",
+      "metadata": {
+        "id": "QB9Bk-ftA9ik"
+      },
+      "source": [
+        "3. Variables Declaration\n",
+        "Python\n",
+        "# Create variables for:\n",
+        "# name (string), age (integer), height (float), is_student (boolean)\n",
+        "# Print all variables with their data types using type()"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "0d2t8tjhBBcs",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "0d2t8tjhBBcs",
+        "outputId": "ef6578ad-be55-44db-b967-a4510ad99b09"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Name: Lucky Junghare | Type: <class 'str'>\n",
+            "Age: 22 | Type: <class 'int'>\n",
+            "Height: 5.9 | Type: <class 'float'>\n",
+            "Is Student: True | Type: <class 'bool'>\n"
+          ]
+        }
+      ],
+      "source": [
+        "name = \"Lucky Junghare\"\n",
+        "age = 22\n",
+        "height = 5.9\n",
+        "is_student = True\n",
+        "# Printing values and their data types using type()\n",
+        "print(\"Name:\", name, \"| Type:\", type(name))\n",
+        "print(\"Age:\", age, \"| Type:\", type(age))\n",
+        "print(\"Height:\", height, \"| Type:\", type(height))\n",
+        "print(\"Is Student:\", is_student, \"| Type:\", type(is_student))"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "CL68dH3_ChYX",
+      "metadata": {
+        "id": "CL68dH3_ChYX"
+      },
+      "source": [
+        "4. Variable Naming Rules\n",
+        "Python\n",
+        "# Which of these are valid variable names? Fix the invalid ones:\n",
+        "# 1st_name, my name, total@amount, class, MyVar, _score, 99marks"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "Z4TrqopBCjGf",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Z4TrqopBCjGf",
+        "outputId": "d77b70a9-5431-4e11-db88-1c84f7ba47f1"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "100 85 Aarav Aarav Mehta 499.5 10th 92\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Valid original names\n",
+        "MyVar = 100\n",
+        "_score = 85\n",
+        "\n",
+        "# Fixed invalid names\n",
+        "first_name = \"Lucky \"\n",
+        "my_name = \"lucky junghare\"\n",
+        "total_amount = 499.50\n",
+        "student_class = \"10th\"\n",
+        "marks_99 = 92\n",
+        "\n",
+        "print(MyVar, _score, first_name, my_name, total_amount, student_class, marks_99)"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "F_xfmT1-B2jM",
+      "metadata": {
+        "id": "F_xfmT1-B2jM"
+      },
+      "source": [
+        "5. Arithmetic Operators\n",
+        "Python\n",
+        "# Take two numbers from user and print:\n",
+        "# Sum, Difference, Product, Division, Floor Division, Modulus, Power"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "uSgYyLBhQ2WK",
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "uSgYyLBhQ2WK",
+        "outputId": "4d93730b-99ee-465c-9941-bd0892c80615"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "enter a number a = 9\n",
+            "enter a number b = 0\n",
+            "enter the sum = 9\n"
+          ]
+        }
+      ],
+      "source": [
+        "\n",
+        "a = int(input(\"enter a number a = \"))\n",
+        "b = int(input(\"enter a number b = \"))\n",
+        "print(f\"enter the sum = {a+b}\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "l = \"lucky junghare\"\n",
+        "\n",
+        "#print(l.find(0))\n",
+        "#print(l.index(1))\n",
+        "#print(l.isalpha())\n",
+        "#print(l.isdigit())\n",
+        "#print(l.isalnum())\n",
+        "#print(l.islower())\n",
+        "#print(l.strip(\"2\"))\n",
+        "#print(l)\n",
+        "print(l.capitalize())\n",
+        "\n",
+        "a = \" I Play cricket\"\n",
+        "print(a.replace(\"I Play\",\"I LOve\")) # old sting will not chang same as in the veriable, new string will change\n",
+        "a = a.replace(\"I Play\",\"I LOve\")\n",
+        "b = \"lucky,junghare,...\"\n",
+        "print(b.split(\",\")) # it work only the \",\" will present in var string"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "mCl_P9KCSrwE",
+        "outputId": "25b5c3d8-8e53-45b1-e2b0-a4c428a7fab5"
+      },
+      "id": "mCl_P9KCSrwE",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Lucky junghare\n",
+            " I LOve cricket\n",
+            "['lucky', 'junghare', '...']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print((a*2)+\" \"+b)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "dLkj1LDgWue_",
+        "outputId": "6ee50427-9cba-440d-a065-61065ba44484"
+      },
+      "id": "dLkj1LDgWue_",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            " I LOve cricket I LOve cricket lucky,junghare,...\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 1: Convert Name to Uppercase\n",
+        "Take a person's name and convert all characters into uppercase.\n",
+        "Input:\n",
+        "name = \"sumit sartale\"\n",
+        "Expected Output:\n",
+        "SUMIT SARTALE"
+      ],
+      "metadata": {
+        "id": "z5aCN4RbawJd"
+      },
+      "id": "z5aCN4RbawJd"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "name = \"lucky junghare\"\n",
+        "name = name.upper()\n",
+        "print(name)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Zp8VhLk5bAL7",
+        "outputId": "92dbdecd-ffa2-4214-f03f-096df383ddca"
+      },
+      "id": "Zp8VhLk5bAL7",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "LUCKY JUNGHARE\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 2: Convert Email to Lowercase\n",
+        "Convert an email address into lowercase to maintain a standard format.\n",
+        "Input:\n",
+        "email = \"Student123@GMAIL.COM\"\n",
+        "Expected Output:\n",
+        "student123@gmail.com"
+      ],
+      "metadata": {
+        "id": "73W1WBEfbRMQ"
+      },
+      "id": "73W1WBEfbRMQ"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "email = \"luckyJUNghare16@GMAIL.COM\"\n",
+        "email = email.lower()\n",
+        "print(email)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "cqUTsxozbflF",
+        "outputId": "ecbb05da-50e4-41ae-b8e0-45f33465c2c4"
+      },
+      "id": "cqUTsxozbflF",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "luckyjunghare16@gmail.com\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 3: Format a Full Name\n",
+        "Convert the first letter of every word in a person's name into uppercase.\n",
+        "Input:   name = \"rahul kumar sharma\"\n",
+        "Expected Output:\n",
+        "Rahul Kumar Sharma"
+      ],
+      "metadata": {
+        "id": "b9vQZKdab2nS"
+      },
+      "id": "b9vQZKdab2nS"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "name = \"rahul kumar sharma\"\n",
+        "name = name.title()\n",
+        "print(name)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "WfZLAw0Kb9cx",
+        "outputId": "932ee470-aa7c-4ad4-c3a2-143b57ec6022"
+      },
+      "id": "WfZLAw0Kb9cx",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Rahul Kumar Sharma\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 4: Remove Unnecessary Spaces\n",
+        "Remove extra spaces from the beginning and end of a string.\n",
+        "Input:\n",
+        "name = \" Python Programming \"\n",
+        "Expected Output:\n",
+        "Python Programming"
+      ],
+      "metadata": {
+        "id": "-VSVmAkccwqj"
+      },
+      "id": "-VSVmAkccwqj"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "name = \"@@Python Programming@@@@@@\"\n",
+        "name = name.strip(\"@\")\n",
+        "print(name)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "6uvbRVbxc2kS",
+        "outputId": "2bdbf2e1-42ce-4fe8-e9c3-70e3a3cdc004"
+      },
+      "id": "6uvbRVbxc2kS",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Python Programming\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 5: Replace a Word\n",
+        "Replace the word Java with Python in the given sentence.\n",
+        "Input:\n",
+        "sentence = \"I am learning Java\"\n",
+        "Expected Output:\n",
+        "I am learning Python"
+      ],
+      "metadata": {
+        "id": "1BvFRrnvfBrq"
+      },
+      "id": "1BvFRrnvfBrq"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "sentence = \"I am learnig Java\"\n",
+        "sentence = sentence.replace(\"Java\",\"Python\")\n",
+        "print(sentence)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "H2PutUxre2Ve",
+        "outputId": "755b5262-90c3-4dc3-9f5f-1e372aade03e"
+      },
+      "id": "H2PutUxre2Ve",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "I am learnig Python\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 6: Count Character Occurrences\n",
+        "Find how many times the character a appears in the given string.\n",
+        "Input:\n",
+        "word = \"banana\"\n",
+        "Expected Output:\n",
+        "3"
+      ],
+      "metadata": {
+        "id": "7wOjPsPxfg1d"
+      },
+      "id": "7wOjPsPxfg1d"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "word  = \"banana\"\n",
+        "word.count(\"a\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "KwoPI6T-f3E-",
+        "outputId": "78b3f241-e808-4db8-fd7e-74de1460211b"
+      },
+      "id": "KwoPI6T-f3E-",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "3"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 73
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 7: Find the Position of a Word\n",
+        "Find the starting index of the word Science in the given sentence.\n",
+        "Input: sentence = \"Data Science with Python\"\n",
+        "Expected Output:\n",
+        "5"
+      ],
+      "metadata": {
+        "id": "_MB6KsnhgEaM"
+      },
+      "id": "_MB6KsnhgEaM"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "sentence = \"Data Science with Pyton\"\n",
+        "sentence.index(\"S\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "uhloJ_gBgOv2",
+        "outputId": "3f3f2a4d-835d-4438-c76b-1a2de995be9c"
+      },
+      "id": "uhloJ_gBgOv2",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "5"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 74
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 8: Add a New Student\n",
+        "Add a new student name to the existing student list using append().\n",
+        "Input:\n",
+        "students = [\"Rahul\", \"Priya\", \"Amit\"]new_student = \"Neha\"\n",
+        "Expected Output:\n",
+        "[\"Rahul\", \"Priya\", \"Amit\", \"Neha\"]"
+      ],
+      "metadata": {
+        "id": "x0mhDbvgggob"
+      },
+      "id": "x0mhDbvgggob"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "student  = [\"Rahul\",\"Priya\",\"Amit\"]\n",
+        "new_student = \"Neha\"\n",
+        "student.append(new_student)\n",
+        "print(student)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Zk7TRPFEgrzj",
+        "outputId": "4db7e503-d13e-4816-ff8d-0aaf7ac73711"
+      },
+      "id": "Zk7TRPFEgrzj",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "['Rahul', 'Priya', 'Amit', 'Neha']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 9: Combine Two Product Lists\n",
+        "Add all products from the second list to the first list using extend().\n",
+        "Input:\n",
+        "products1 = [\"Laptop\", \"Mouse\"]products2 = [\"Keyboard\", \"Monitor\"]\n",
+        "Expected Output:\n",
+        "[\"Laptop\", \"Mouse\", \"Keyboard\", \"Monitor\"]"
+      ],
+      "metadata": {
+        "id": "4uJEnaWOhc_5"
+      },
+      "id": "4uJEnaWOhc_5"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "products1 = [\"Laptop\",\"Mouse\"]\n",
+        "products2 = [\"Keyboard\",\"Monitor\"]\n",
+        "products1.extend(products2)\n",
+        "print(products1)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "4PaBxtKWhnQV",
+        "outputId": "3a3e5e47-79a0-4067-b9cc-4e31cf892c81"
+      },
+      "id": "4PaBxtKWhnQV",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "['Laptop', 'Mouse', 'Keyboard', 'Monitor']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 10: Convert a Sentence into a List\n",
+        "Separate every word in a sentence and store the words in a list.\n",
+        "Input:\n",
+        "sentence = \"Python is easy to learn\"\n",
+        "Expected Output:\n",
+        "[\"Python\", \"is\", \"easy\", \"to\", \"learn\"]\n"
+      ],
+      "metadata": {
+        "id": "63WJF-IPihoW"
+      },
+      "id": "63WJF-IPihoW"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "sentence = \"Python is easy to learn\"\n",
+        "sentence = sentence.split()\n",
+        "print(sentence)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "_Sedd9m1iqEs",
+        "outputId": "79a42bc8-47ea-4484-e181-13730d4d699b"
+      },
+      "id": "_Sedd9m1iqEs",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "['Python', 'is', 'easy', 'to', 'learn']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 11: Clean and Format a Customer Name\n",
+        "Remove unnecessary spaces and convert the customer name into title case.\n",
+        "\n",
+        "Sumit Sir Notes\n",
+        "Input:\n",
+        "customer = \" rAHul kuMAR \"\n",
+        "Expected Output:\n",
+        "Rahul Kumar"
+      ],
+      "metadata": {
+        "id": "XCIuNs-xREvR"
+      },
+      "id": "XCIuNs-xREvR"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "customer = \" rAHul kuMAR\"\n",
+        "customer = customer.strip().title()\n",
+        "print(customer)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "35h_Md9eRGAf",
+        "outputId": "f07facbb-57b0-41a6-c146-7de1cdae2ebd"
+      },
+      "id": "35h_Md9eRGAf",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Rahul Kumar\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 12: Validate a Mobile Number\n",
+        "Check whether the given mobile number contains only digits.\n",
+        "Input:\n",
+        "mobile = \"9876543210\"\n",
+        "Expected Output:\n",
+        "Valid Mobile Number\n",
+        "Another Input:\n",
+        "mobile = \"98765abc10\"\n",
+        "Expected Output:\n",
+        "Invalid Mobile Number"
+      ],
+      "metadata": {
+        "id": "TzpXo39h1Bja"
+      },
+      "id": "TzpXo39h1Bja"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "mobile = \"9876543210\"\n",
+        "print(\"Valid Mobile Number\" * mobile.isdigit() or \"Invalid Mobile Number\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "3OvRssl42g12",
+        "outputId": "0049b252-2236-4b7e-bdf4-a5d4bdcac08a"
+      },
+      "id": "3OvRssl42g12",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Valid Mobile Number\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "mobile = \"98765abc10\"\n",
+        "print(\"Valid Mobile Number\" * mobile.isdigit() or \"Invalid Mobile Number\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "7aIr4d1x6T_2",
+        "outputId": "7cda246f-d18b-461a-9c3b-9f50720dd845"
+      },
+      "id": "7aIr4d1x6T_2",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Invalid Mobile Number\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 13: Check File Extension\n",
+        "Check whether the given filename ends with .pdf.\n",
+        "Input:\n",
+        "filename = \"student_report.pdf\"\n",
+        "Expected Output:\n",
+        "PDF File"
+      ],
+      "metadata": {
+        "id": "vlILI154T4YP"
+      },
+      "id": "vlILI154T4YP"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "filename = \"student_report.pdf\"\n",
+        "print( \"PDF File\" * filename.endswith(\".pdf\") or \" Not PDF File\")\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "fEwHU1oWT5T1",
+        "outputId": "9ccdb34e-358c-4472-8c96-16e6a236f01c"
+      },
+      "id": "fEwHU1oWT5T1",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "PDF File\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 14: Check Website Protocol\n",
+        "Check whether the given website URL starts with https://.\n",
+        "Input:\n",
+        "website = \"https://www.google.com\"\n",
+        "\n",
+        "\n",
+        "Expected Output:\n",
+        "HTTPS URL"
+      ],
+      "metadata": {
+        "id": "oAy1Jf1MU2yo"
+      },
+      "id": "oAy1Jf1MU2yo"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "website = \"https://www.google.com\"\n",
+        "print(\"HTTPS URL\" * website.startswith(\"https://\")  or \"Not HTTPS URL \")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "9vhn51ERU_M5",
+        "outputId": "26bd6a48-eb7a-4a89-fecb-9d3ace8ac198"
+      },
+      "id": "9vhn51ERU_M5",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "HTTPS URL\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 15: Convert CSV Data into a List\n",
+        "A company provides employee names separated by commas. Convert the string into a list of\n",
+        "individual employee names.\n",
+        "Input:\n",
+        "employees = \"Rahul,Priya,Amit,Neha\"\n",
+        "Expected Output:\n",
+        "[\"Rahul\", \"Priya\", \"Amit\", \"Neha\"]"
+      ],
+      "metadata": {
+        "id": "yI4jfnkUVri0"
+      },
+      "id": "yI4jfnkUVri0"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "employees = \"Rahul,Priya,Amit,Neha\"\n",
+        "employees = employees.split(\",\")\n",
+        "print(employees)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Sssb2yWtVw38",
+        "outputId": "3591ecc4-ba1a-41a4-bf7d-10f40a71fd15"
+      },
+      "id": "Sssb2yWtVw38",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "['Rahul', 'Priya', 'Amit', 'Neha']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 16: Convert a List into a String\n",
+        "Combine all words from the given list into a single sentence with spaces between them.\n",
+        "Input:\n",
+        "words = [\"I\", \"am\", \"learning\", \"Python\"]\n",
+        "Expected Output:\n",
+        "I am learning Python"
+      ],
+      "metadata": {
+        "id": "6vMAmYGrXga_"
+      },
+      "id": "6vMAmYGrXga_"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "words = [\"I\", \"am\", \"learning\", \"Python\"]\n",
+        "words = \" \".join(words) # .join(var)\n",
+        "print(words)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "z3roZB16XhhS",
+        "outputId": "1b9882ae-d79c-4b1d-e0a2-f06b165d9fc7"
+      },
+      "id": "z3roZB16XhhS",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "I am learning Python\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 17: Store Student Names in a List\n",
+        "Take five student names from the user one by one and add them to an initially empty list\n",
+        "using append().\n",
+        "Input:\n",
+        "Enter student 1: Rahul\n",
+        "Enter student 2: Priya\n",
+        "Enter student 3: Amit\n",
+        "Enter student 4: Neha\n",
+        "Enter student 5: Rohit\n",
+        "Expected Output:\n",
+        "[\"Rahul\", \"Priya\", \"Amit\", \"Neha\", \"Rohit\"]"
+      ],
+      "metadata": {
+        "id": "5golPcxKY79i"
+      },
+      "id": "5golPcxKY79i"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "list1 = []\n",
+        "a = input(\"Enter student 1: \")\n",
+        "list1.append(a)\n",
+        "b = input(\"Enter student 2: \")\n",
+        "list1.append(b)\n",
+        "\n",
+        "c = input(\"Enter student 3: \")\n",
+        "list1.append(c)\n",
+        "d = input(\"Enter student 4: \")\n",
+        "list1.append(d)\n",
+        "\n",
+        "e = input(\"Enter student 5: \")\n",
+        "list1.append(e)\n",
+        "list1\n",
+        "\n",
+        "\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "nDAPcGneY9Xh",
+        "outputId": "e85e9658-e619-4c44-f175-455a2b1465c2"
+      },
+      "id": "nDAPcGneY9Xh",
+      "execution_count": null,
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Enter student 1: jnk\n",
+            "Enter student 2: knkn\n",
+            "Enter student 3: nknk\n",
+            "Enter student 4: jnjkn\n",
+            "Enter student 5: njn\n"
+          ]
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "['jnk', 'knkn', 'nknk', 'jnjkn', 'njn']"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 44
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 18: Merge Department Employee Lists\n",
+        "Combine employee names from three departments into a single employee list using\n",
+        "extend().\n",
+        "Input:\n",
+        "hr = [\"Rahul\", \"Priya\"]it = [\"Amit\", \"Neha\"]sales = [\"Rohit\", \"Sneha\"]\n",
+        "Expected Output:\n",
+        "[\"Rahul\", \"Priya\", \"Amit\", \"Neha\", \"Rohit\", \"Sneha\"]"
+      ],
+      "metadata": {
+        "id": "AmylBP-5awEr"
+      },
+      "id": "AmylBP-5awEr"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "hr = [\"Rahul\", \"Priya\"]\n",
+        "it = [\"Amit\", \"Neha\"]\n",
+        "sales = [\"Rohit\", \"Sneha\"]\n",
+        "listco = []\n",
+        "listco.extend(hr+it+sales) # \"+\" used to join the different list in one list\n",
+        "listco"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "pPecknt_axJ1",
+        "outputId": "d18267b4-55ec-47fa-84e3-df6a1617697c"
+      },
+      "id": "pPecknt_axJ1",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "['Rahul', 'Priya', 'Amit', 'Neha', 'Rohit', 'Sneha']"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 46
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 19: Convert Uppercase to Lowercase and Vice Versa\n",
+        "Convert all uppercase characters into lowercase and lowercase characters into uppercase.\n",
+        "Input:\n",
+        "text = \"PyThOn ProGraMMing\"\n",
+        "Expected Output:\n",
+        "pYtHoN pROgRAmmING"
+      ],
+      "metadata": {
+        "id": "hh_ZJ1oqb-BC"
+      },
+      "id": "hh_ZJ1oqb-BC"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "text = \"PyThOn ProGraMMing\"\n",
+        "text = text.swapcase()\n",
+        "print(text)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "B4Xu2AbMcEHS",
+        "outputId": "897b3e74-fdcd-45b6-9c90-a754224fdba5"
+      },
+      "id": "B4Xu2AbMcEHS",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "pYtHoN pROgRAmmING\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 20: Validate a Username\n",
+        "Check whether a username contains only letters and numbers. Special characters and spaces\n",
+        "are not allowed.\n",
+        "Input:\n",
+        "username = \"Rahul123\"\n",
+        "Expected Output:\n",
+        "Valid Username\n",
+        "Another Input:\n",
+        "username = \"Rahul@123\"\n",
+        "Expected Output:\n",
+        "Invalid Username"
+      ],
+      "metadata": {
+        "id": "yhIuNrQ_dge3"
+      },
+      "id": "yhIuNrQ_dge3"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "username = \"Rahul123\"\n",
+        "print(\"Valid Username\" * username.isalnum() or \"Invalid Username\" )"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "rcGgJV9DdkLI",
+        "outputId": "abc29bb3-10ec-423c-afac-7a22002bc4a3"
+      },
+      "id": "rcGgJV9DdkLI",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Valid Username\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 21: Student Name Cleaning System\n",
+        "A school database contains student names in inconsistent formats. Remove unnecessary\n",
+        "spaces, convert every name into title case and store the cleaned names in a new list using\n",
+        "append().\n",
+        "Input:\n",
+        "students = [ \" rahul kumar \", \"PRIYA SHARMA \", \" aMiT patel\", \"neha singh \"]\n",
+        "Expected Output:\n",
+        "[ \"Rahul Kumar\", \"Priya Sharma\", \"Amit Patel\", \"Neha Singh\"]"
+      ],
+      "metadata": {
+        "id": "kDzcS1sWuSaZ"
+      },
+      "id": "kDzcS1sWuSaZ"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "students = [ \" rahul kumar \", \"PRIYA SHARMA \", \" aMiT patel\", \"neha singh \"]\n",
+        "\n",
+        "\n",
+        "#students = students.lower().title().strip()\n",
+        "\n",
+        "#student.append(students)\n",
+        "#student = student.split(\",\")\n",
+        "\n",
+        "\n",
+        "#students = students.lower().title()\n",
+        "\n",
+        "#print(student)\n",
+        "\n",
+        "cleaned = []\n",
+        "cleaned.append(students[0].strip().title())\n",
+        "cleaned.append(students[1].strip().title())\n",
+        "cleaned.append(students[2].strip().title())\n",
+        "cleaned.append(students[3].strip().title())\n",
+        "print(cleaned)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "KQ9OvYFiuTtB",
+        "outputId": "68a0e937-d54c-4f93-b8a0-8322f5b0e023"
+      },
+      "id": "KQ9OvYFiuTtB",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "['Rahul Kumar', 'Priya Sharma', 'Amit Patel', 'Neha Singh']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Task 22: Separate Numbers and Words\n",
+        "A list contains both numerical strings and alphabetic strings. Separate them into two\n",
+        "different lists using string validation methods and append().\n",
+        "Input:\n",
+        "data = [\"Python\", \"123\", \"Java\", \"456\", \"SQL\", \"789\"]\n",
+        "Expected Output:\n",
+        "numbers = [\"123\", \"456\", \"789\"]words = [\"Python\", \"Java\", \"SQL\"]"
+      ],
+      "metadata": {
+        "id": "YUCNqnlt1ocG"
+      },
+      "id": "YUCNqnlt1ocG"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "data = [\"Python\", \"123\", \"Java\", \"456\", \"SQL\", \"789\"]\n",
+        "numbers = []\n",
+        "words = []\n",
+        "numbers.append(data[0].isdigit() != True)\n",
+        "numbers.append(data[1].isdigit())\n",
+        "numbers.append(data[2].isdigit())\n",
+        "numbers.append(data[3].isdigit())\n",
+        "numbers.append(data[4].isdigit())\n",
+        "numbers.append(data[5].isdigit())\n",
+        "words.append(data[0].isalpha())\n",
+        "words.append(data[1].isalpha())\n",
+        "words.append(data[2].isalpha())\n",
+        "words.append(data[3].isalpha())\n",
+        "words.append(data[4].isalpha())\n",
+        "words.append(data[5].isalpha())\n",
+        "print(numbers)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "9GR6SaKo1tdN",
+        "outputId": "cfac9eaf-6383-4d5e-f20d-e7ab94aa6c12"
+      },
+      "id": "9GR6SaKo1tdN",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[True, True, False, True, False, True]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "1. Create a list named students with 5 student names and print it."
+      ],
+      "metadata": {
+        "id": "6QSLjfr-RGep"
+      },
+      "id": "6QSLjfr-RGep"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "student = [\"lucky\",\"Piyush\",\"Sanket\",\"Vikash\",\"Bhushan\"]\n",
+        "print(student)\n",
+        "student[0]"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 53
+        },
+        "id": "nCa_GCJxRIAc",
+        "outputId": "03d5fe0d-2384-4e73-af71-f57c014c9941"
+      },
+      "id": "nCa_GCJxRIAc",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "['lucky', 'Piyush', 'Sanket', 'Vikash', 'Bhushan']\n"
+          ]
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "'lucky'"
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "string"
+            }
+          },
+          "metadata": {},
+          "execution_count": 2
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "2. Create a list numbers = [10, 20, 30, 40, 50] and print its type and\n",
+        "length using len()."
+      ],
+      "metadata": {
+        "id": "gBMHz-_5R9y7"
+      },
+      "id": "gBMHz-_5R9y7"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "numbers = [10, 20, 30, 40, 50]\n",
+        "print(type(numbers))\n",
+        "print(len(numbers))\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "O3NO_toKSBay",
+        "outputId": "b3024323-4d2b-42e5-fc69-9a300e807091"
+      },
+      "id": "O3NO_toKSBay",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "<class 'list'>\n",
+            "5\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "3. Create an empty list and append 3 numbers into it using append()."
+      ],
+      "metadata": {
+        "id": "0xewWr4dS-1p"
+      },
+      "id": "0xewWr4dS-1p"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "listap = []\n",
+        "listap.append(1)\n",
+        "listap.append(132)\n",
+        "listap.append(1324)\n",
+        "print(listap)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "icJdX7TyTcDm",
+        "outputId": "d37d6f4e-b2c5-435c-ffda-08e896af1a76"
+      },
+      "id": "icJdX7TyTcDm",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[1, 132, 1324]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "4. Given lst = [1, 2, 3], use extend() to add [4, 5, 6] to it."
+      ],
+      "metadata": {
+        "id": "s-7dOBntTNA5"
+      },
+      "id": "s-7dOBntTNA5"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "lst = [1, 2, 3]\n",
+        "lst.extend([4, 5, 6])\n",
+        "lst"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "8Sq8D2g4UGnG",
+        "outputId": "925db8d2-b913-4123-f333-9603848689dd"
+      },
+      "id": "8Sq8D2g4UGnG",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[1, 2, 3, 4, 5, 6]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 21
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "5. Use insert() to add number 100 at index 2 in the list [10, 20, 30, 40]."
+      ],
+      "metadata": {
+        "id": "xhzDjr6sTPiI"
+      },
+      "id": "xhzDjr6sTPiI"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "list1 = [10, 20, 30, 40]\n",
+        "list1.insert(2,100)\n",
+        "list1"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "pXgCPXkhUOPa",
+        "outputId": "adc2ea8f-f3ae-4012-c665-5172a6f75ffe"
+      },
+      "id": "pXgCPXkhUOPa",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[10, 20, 100, 30, 40]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 24
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "6. Remove the element 50 from the list [10, 20, 50, 30, 50] using\n",
+        "remove()."
+      ],
+      "metadata": {
+        "id": "8Q0bnVuKTRne"
+      },
+      "id": "8Q0bnVuKTRne"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "lis = [10, 20, 50, 30, 50]\n",
+        "lis.remove(50)\n",
+        "lis"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "9QsWW8a0WmeH",
+        "outputId": "4d408616-bdde-4f43-83f8-e4cc247cc868"
+      },
+      "id": "9QsWW8a0WmeH",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[10, 20, 30, 50]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 33
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "7. Use pop() to remove the last element from lst = [5, 10, 15, 20] and\n",
+        "print the list."
+      ],
+      "metadata": {
+        "id": "XBqMmrt9TUWa"
+      },
+      "id": "XBqMmrt9TUWa"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "lst = [5, 10, 15, 20]\n",
+        "lst.pop()\n",
+        "lst"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "CZ7KhWgbXmC6",
+        "outputId": "de757606-9374-47d6-bae1-68a8693adeba"
+      },
+      "id": "CZ7KhWgbXmC6",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[5, 10, 15]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 31
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "8. Clear all elements from the list data = [1, 2, 3, 4, 5] using clear()."
+      ],
+      "metadata": {
+        "id": "RhGsB3CxTWXb"
+      },
+      "id": "RhGsB3CxTWXb"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "data = [1, 2, 3, 4, 5]\n",
+        "data.clear()\n",
+        "data"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "iOUq6wohYD6J",
+        "outputId": "201a2d67-4231-4f04-ed9f-9a47329b1a8d"
+      },
+      "id": "iOUq6wohYD6J",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 36
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "9. Find the index of 25 in the list [10, 15, 25, 30, 40] using index()."
+      ],
+      "metadata": {
+        "id": "j7_JfLh_TY2u"
+      },
+      "id": "j7_JfLh_TY2u"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "lst = [10, 15, 25, 30, 40]\n",
+        "lst.index(25)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "_JFJSMcaYUUz",
+        "outputId": "6aba4ffa-0bfc-413f-a8f9-b78b7ceb3c94"
+      },
+      "id": "_JFJSMcaYUUz",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "2"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 37
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "10. Count how many times 7 appears in the list [7, 2, 7, 5, 7, 8] using\n",
+        "count()."
+      ],
+      "metadata": {
+        "id": "WOWpfh3PTaXX"
+      },
+      "id": "WOWpfh3PTaXX"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "lst = [7, 2, 7, 5, 7, 8]\n",
+        "lst.count(7)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ft_4cNYzTC5l",
+        "outputId": "bd72d8dd-5c92-4c27-d144-30799cca15c3"
+      },
+      "id": "ft_4cNYzTC5l",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "3"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 38
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "11. Sort the list [45, 12, 78, 23, 56] in ascending order using sort()."
+      ],
+      "metadata": {
+        "id": "JBV7V0hYZP0c"
+      },
+      "id": "JBV7V0hYZP0c"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "lst = [45, 12, 78, 23, 56]\n",
+        "lst.sort()\n",
+        "lst"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "EE4khDHrZRR2",
+        "outputId": "be31d0eb-26fa-4ab9-d278-827b43020714"
+      },
+      "id": "EE4khDHrZRR2",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[12, 23, 45, 56, 78]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 41
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "12. Sort the list [45, 12, 78, 23, 56] in descending order."
+      ],
+      "metadata": {
+        "id": "5QZaeToFZZrW"
+      },
+      "id": "5QZaeToFZZrW"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "lst = [45, 12, 78, 23, 56]\n",
+        "lst.sort(reverse=True)\n",
+        "# lst.reverse()\n",
+        "lst"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "oDEfIESfZd0z",
+        "outputId": "7eb1639d-bac8-43f5-d880-308d019b2e90"
+      },
+      "id": "oDEfIESfZd0z",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[78, 56, 45, 23, 12]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 46
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "13. Reverse the list fruits = [\"apple\", \"banana\", \"mango\", \"orange\"] using\n",
+        "reverse()."
+      ],
+      "metadata": {
+        "id": "jDY7IeqVbG3X"
+      },
+      "id": "jDY7IeqVbG3X"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "fruits = [\"apple\", \"banana\", \"mango\", \"orange\"]\n",
+        "fruits.reverse()\n",
+        "fruits"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "I4xukXuRbQ8B",
+        "outputId": "3c47c54f-5e0f-4364-b19e-9e0b7de1864e"
+      },
+      "id": "I4xukXuRbQ8B",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "['orange', 'mango', 'banana', 'apple']"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 47
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "14. Create a copy of list original = [1, 2, 3, 4] using copy() and print both."
+      ],
+      "metadata": {
+        "id": "ylzQ82iTbhLD"
+      },
+      "id": "ylzQ82iTbhLD"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "original = [1, 2, 3, 4]\n",
+        "\n",
+        "copyed = original.copy()\n",
+        "print(original)\n",
+        "copyed"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Tp7RGCKvbi2-",
+        "outputId": "1ed86181-5c24-49d4-f312-c26271aec7ab"
+      },
+      "id": "Tp7RGCKvbi2-",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[1, 2, 3, 4]\n"
+          ]
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[1, 2, 3, 4]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 53
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "15. Take a sentence from user (e.g. \"I love Python programming\") and\n",
+        "convert it into a list of words using split()."
+      ],
+      "metadata": {
+        "id": "g0v8k230cbDb"
+      },
+      "id": "g0v8k230cbDb"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "sentence = \"I love Python programming\"\n",
+        "lst = sentence.split()\n",
+        "lst"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ueg__Aftcf8n",
+        "outputId": "2269bb51-d016-4029-aa36-d8a0102fd975"
+      },
+      "id": "ueg__Aftcf8n",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "['I', 'love', 'Python', 'programming']"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 60
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "16. Create a list of 5 numbers. Append 3 more numbers, then sort it in\n",
+        "descending order."
+      ],
+      "metadata": {
+        "id": "iuKP3lRza7XC"
+      },
+      "id": "iuKP3lRza7XC"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "numbers = [12,232,43,21,432]\n",
+        "#numbers.extend([42, 11, 5])\n",
+        "numbers.append(21)\n",
+        "numbers.append(25)\n",
+        "numbers.append(22)\n",
+        "numbers.sort(reverse=True)\n",
+        "numbers"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "DwGH4OSYa6Oz",
+        "outputId": "25354629-282c-42c1-f81c-ebc17a5aa329"
+      },
+      "id": "DwGH4OSYa6Oz",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[432, 232, 43, 25, 22, 21, 21, 12]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 14
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "17. Create a list. Insert \"Python\" at index 0, then remove the last element\n",
+        "using pop(), and print the length."
+      ],
+      "metadata": {
+        "id": "sgq0L6jpcxXK"
+      },
+      "id": "sgq0L6jpcxXK"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "lst = [\"C++\",\"Java\",\"R\",\"C\"]\n",
+        "\n",
+        "lst.insert(0,\"Python\")\n",
+        "lst.pop()\n",
+        "print(len(lst))\n",
+        "lst"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "1Afmmveddx0Q",
+        "outputId": "51395e57-6f0d-47d6-9c7b-942905373602"
+      },
+      "id": "1Afmmveddx0Q",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "4\n"
+          ]
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "['Python', 'C++', 'Java', 'R']"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 23
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "18. Take 5 city names as input from user and store them in a list. Then\n",
+        "print them in reverse order."
+      ],
+      "metadata": {
+        "id": "gGkGaIjkfCPj"
+      },
+      "id": "gGkGaIjkfCPj"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "city1 = input(\"Enter City 1 : \")\n",
+        "city2 = input(\"Enter City 2 : \")\n",
+        "city3 = input(\"Enter City 3 : \")\n",
+        "city4 = input(\"Enter City 4 : \")\n",
+        "city5 = input(\"Enter City 5 : \")\n",
+        "citys = []\n",
+        "citys.extend([city1,city2,city3,city4,city5])\n",
+        "citys.sort(reverse=True)\n",
+        "citys"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "7ZjmHTX3fHPH",
+        "outputId": "96d39979-1cc1-42a9-f264-a3a8d760d05c"
+      },
+      "id": "7ZjmHTX3fHPH",
+      "execution_count": null,
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Enter City 1 : b\n",
+            "Enter City 2 : c\n",
+            "Enter City 3 : d\n",
+            "Enter City 4 : e\n",
+            "Enter City 5 : f\n"
+          ]
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "['f', 'e', 'd', 'c', 'b']"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 28
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "19. Given data = [10, 20, 30, 20, 40, 20], remove all occurrences of 20\n",
+        "(use loop or multiple remove)."
+      ],
+      "metadata": {
+        "id": "UDR2zqk-g0EI"
+      },
+      "id": "UDR2zqk-g0EI"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "data = [10, 20, 30, 20, 40, 20]\n",
+        "\n",
+        "data.remove(20)\n",
+        "data.remove(20)\n",
+        "data.remove(20)\n",
+        "\n",
+        "print(data)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "YMMHY17Vg4K7",
+        "outputId": "b9483eba-a0de-403f-ff15-2f08fb84a7ef"
+      },
+      "id": "YMMHY17Vg4K7",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[10, 30, 40]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "20. Create a list of student marks. Sort it, find the highest and lowest\n",
+        "mark using list methods, and print them."
+      ],
+      "metadata": {
+        "id": "qCEUZB9Ii6H6"
+      },
+      "id": "qCEUZB9Ii6H6"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "student_marks = [22,43,97,12,45,66,85,34,65]\n",
+        "student_marks.sort()\n",
+        "student_marks[0]\n",
+        "\n",
+        "print(f\"Highest :{student_marks[len(student_marks)-1]}\")\n",
+        "print(f\"Lowest :{student_marks[0]}\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "dHFrCAW6jR5y",
+        "outputId": "483fc0f4-e476-4076-8f1a-44bbf252a2c7"
+      },
+      "id": "dHFrCAW6jR5y",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Highest :97\n",
+            "Lowest :12\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# 1. Squares of numbers 0 through 4\n",
+        "squares = [x ** 2 for x in range(5)]\n",
+        "# Output: [0, 1, 4, 9, 16]\n",
+        "\n",
+        "# 2. Transform existing list items (uppercase strings)\n",
+        "words = [\"python\", \"lists\", \"comprehension\"]\n",
+        "loud = [w.upper() for w in words]\n",
+        "# Output: ['PYTHON', 'LISTS', 'COMPREHENSION']\n",
+        "\n",
+        "# 3. Filter items with an `if` condition (only even numbers)\n",
+        "evens = [n for n in range(10) if n % 2 == 0]\n",
+        "# Output: [0, 2, 4, 6, 8]\n",
+        "\n",
+        "# 4. If-else transformation (goes BEFORE `for`)\n",
+        "labels = [\"even\" if n % 2 == 0 else \"odd\" for n in range(5)]\n",
+        "# Output: ['even', 'odd', 'even', 'odd', 'even']"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Ay24tSHslbER",
+        "outputId": "7f34b37b-aff1-4138-8274-550f7af87e72"
+      },
+      "id": "Ay24tSHslbER",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "['E', 'O', 'E', 'O', 'E', 'O', 'E', 'O', 'E', 'O']"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 75
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "1. Student Information Retrieval\n",
+        "Given a dictionary containing student details, retrieve the student's name, age and course. If\n",
+        "the city is not available, display \"Not Available\".\n",
+        "Input:\n",
+        "student = { \"name\": \"Rahul\", \"age\": 22, \"course\": \"Data Science\"}\n",
+        "Expected Output:\n",
+        "Name: Rahul\n",
+        "Age: 22\n",
+        "Course: Data Science\n",
+        "City: Not Available\n",
+        "Method: get()"
+      ],
+      "metadata": {
+        "id": "qtSkRFULDQr8"
+      },
+      "id": "qtSkRFULDQr8"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "dist = {\"name\": \"Lucky\",\"age\":22,\"course\":\"Full stack data science\"}\n",
+        "print(f\"Name:{dist.get(\"name\")}\")\n",
+        "print(f\"Age:{dist.get(\"age\")}\")\n",
+        "print(f\"Course:{dist.get(\"course\")}\")\n",
+        "print(f\"City: {dist.get(\"city\",\"Not Avaliable\")}\") # gat(\"key\",\"key_not information\")\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "5PawPkZo9Q6q",
+        "outputId": "253936d8-196b-4f85-86ea-f35f56c5f84d"
+      },
+      "id": "5PawPkZo9Q6q",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Name:Lucky\n",
+            "Age:22\n",
+            "Course:Full stack data science\n",
+            "City: Not Avaliable\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "2. Display Product Names and Prices\n",
+        "Display all product names separately, all prices separately and calculate the total price.\n",
+        "Input:\n",
+        "products = { \"Laptop\": 45000, \"Mouse\": 500, \"Keyboard\": 1500}\n",
+        "Expected Output:\n",
+        "Products: ['Laptop', 'Mouse', 'Keyboard']\n",
+        "Prices: [45000, 500, 1500]\n",
+        "Total Price: 47000\n",
+        "Methods: keys(), values()"
+      ],
+      "metadata": {
+        "id": "sX2OYhoxDUWg"
+      },
+      "id": "sX2OYhoxDUWg"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "products = { \"Laptop\": 45000, \"Mouse\": 500, \"Keyboard\": 1500}\n",
+        "Products = []\n",
+        "Prices = []\n",
+        "Products.extend(products.keys())\n",
+        "Prices.extend(products.values())\n",
+        "print(f\"Products:{Products}\")\n",
+        "print(f\"Prices:{Prices}\")\n",
+        "print(f\"Sum:{sum(Prices)}\")\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ZDz7f_p2DZDw",
+        "outputId": "eeedd1f9-da15-4456-f1a1-f2c32c6cfd80"
+      },
+      "id": "ZDz7f_p2DZDw",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Products:['Laptop', 'Mouse', 'Keyboard']\n",
+            "Prices:[45000, 500, 1500]\n",
+            "Sum:47000\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "3. Update Employee Information\n",
+        "Update the employee's salary to 45000 and add a new key called \"department\" with the\n",
+        "value \"IT\".\n",
+        "Input:\n",
+        "employee = { \"name\": \"Amit\", \"salary\": 35000, \"age\": 25}\n",
+        "Expected Output:\n",
+        "{ \"name\": \"Amit\", \"salary\": 45000, \"age\": 25, \"department\": \"IT\"}\n",
+        "Method: update()"
+      ],
+      "metadata": {
+        "id": "LW9jNLDPHJP0"
+      },
+      "id": "LW9jNLDPHJP0"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "employee = { \"name\": \"Amit\", \"salary\": 35000, \"age\": 25}\n",
+        "employee.update(salary=45000)\n",
+        "employee.update(department='IT')\n",
+        "employee\n",
+        "\n",
+        "#employee.update({\"salary\": 45000, \"department\": \"IT\"})\n",
+        "# or\n",
+        "#employee.update(salary=45000, department=\"IT\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "rywYxH8yHK0X",
+        "outputId": "fe63a4a0-7178-478a-ed32-3766b9b024f3"
+      },
+      "id": "rywYxH8yHK0X",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "{'name': 'Amit', 'salary': 45000, 'age': 25, 'department': 'IT'}"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 120
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "4. Remove Out-of-Stock Products\n",
+        "Remove \"Mouse\" from the inventory and display its removed stock quantity. Handle the\n",
+        "situation where the product does not exist.\n",
+        "Input:\n",
+        "inventory = { \"Laptop\": 10, \"Mouse\": 0, \"Keyboard\": 15}\n",
+        "Expected Output:\n",
+        "Removed Stock: 0\n",
+        "Updated Inventory: {'Laptop': 10, 'Keyboard': 15}\n",
+        "Method: pop()"
+      ],
+      "metadata": {
+        "id": "M3WOurOfJM_R"
+      },
+      "id": "M3WOurOfJM_R"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "inventory = { \"Laptop\": 10, \"Mouse\": 0, \"Keyboard\": 15}\n",
+        "\n",
+        "remove = inventory.pop(\"Mouse\",\"Not Found\")\n",
+        "print(\"Removed Stock:\",remove)\n",
+        "print(\"Updated Inventory:\",inventory)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Q8i0ebDPJhUx",
+        "outputId": "294c20f4-8020-448a-fa49-53241460fe9b"
+      },
+      "id": "Q8i0ebDPJhUx",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Removed Stock: 0\n",
+            "Updated Inventory: {'Laptop': 10, 'Keyboard': 15}\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "5. Remove the Last Added Product\n",
+        "Remove the last inserted product from the shopping cart and display the remaining\n",
+        "products.\n",
+        "Input:\n",
+        "cart = { \"Milk\": 30, \"Bread\": 40, \"Butter\": 60, \"Chocolate\": 100}\n",
+        "Expected Output:\n",
+        "Removed Item: ('Chocolate', 100)\n",
+        "Remaining Cart: {'Milk': 30, 'Bread': 40, 'Butter': 60}\n",
+        "Method: popitem()"
+      ],
+      "metadata": {
+        "id": "Sv49jaebMguW"
+      },
+      "id": "Sv49jaebMguW"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "cart = { \"Milk\": 30, \"Bread\": 40, \"Butter\": 60, \"Chocolate\": 100}\n",
+        "#a = cart.popitem()\n",
+        "#print(a)\n",
+        "#cart\n",
+        "print(f\"Removed Item:{cart.popitem()}\")\n",
+        "print(f\"Remaining Cart:{cart}\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "8p9CWP-zKIq9",
+        "outputId": "308f4712-d66c-4629-dc63-61cf790d08ce"
+      },
+      "id": "8p9CWP-zKIq9",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "('Chocolate', 100)\n"
+          ]
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "{'Milk': 30, 'Bread': 40, 'Butter': 60}"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 131
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "6. Initialize Student Attendance\n",
+        "Create a dictionary containing all student names with the default attendance status\n",
+        "\"Absent\".\n",
+        "Input:\n",
+        "students = [\"Rahul\", \"Amit\", \"Priya\", \"Sneha\"]\n",
+        "Expected Output:\n",
+        "{ \"Rahul\": \"Absent\", \"Amit\": \"Absent\", \"Priya\": \"Absent\", \"Sneha\": \"Absent\"}\n",
+        "Method: fromkeys()"
+      ],
+      "metadata": {
+        "id": "Yciivj9i4pp3"
+      },
+      "id": "Yciivj9i4pp3"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "students = [\"Rahul\", \"Amit\", \"Priya\", \"Sneha\"]\n",
+        "s = dict.fromkeys(students,\"Absent\")  #  **\n",
+        "s"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "L6YmDbnj42Xz",
+        "outputId": "ffff8ba8-fbde-49b9-cc19-5305e8aba918"
+      },
+      "id": "L6YmDbnj42Xz",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "{'Rahul': 'Absent', 'Amit': 'Absent', 'Priya': 'Absent', 'Sneha': 'Absent'}"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 6
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "7. Backup and Clear Shopping Cart\n",
+        "Create a backup of the shopping cart before clearing the original dictionary. Verify that the\n",
+        "backup still contains all products.\n",
+        "Input:\n",
+        "cart = { \"Mobile\": 15000, \"Charger\": 500, \"Cover\": 200}\n",
+        "Expected Output:\n",
+        "Original Cart: {}\n",
+        "Backup Cart: {'Mobile': 15000, 'Charger': 500, 'Cover': 200}\n",
+        "Methods: copy(), clear()"
+      ],
+      "metadata": {
+        "id": "LEteCRFn61dc"
+      },
+      "id": "LEteCRFn61dc"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "cart = { \"Mobile\": 15000, \"Charger\": 500, \"Cover\": 200}\n",
+        "Backup_cart = cart.copy()\n",
+        "Backup_cart\n",
+        "cart.clear()  # no need to save it in another string\n",
+        "print(\"Original cart : \", cart)\n",
+        "print(f\"Backup cart : {Backup_cart}\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "0F4eKKv-7L5X",
+        "outputId": "388575f2-c56a-4c60-966e-cd14daed373a"
+      },
+      "id": "0F4eKKv-7L5X",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Original cart :  {}\n",
+            "Backup cart : {'Mobile': 15000, 'Charger': 500, 'Cover': 200}\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "8. Student Pass and Fail Classification\n",
+        "Separate students into two dictionaries based on their marks. Students scoring 40 or above\n",
+        "are considered passed.\n",
+        "Input:\n",
+        "marks = { \"Rahul\": 75, \"Amit\": 32, \"Priya\": 89, \"Sneha\": 25, \"Rohit\": 65}\n",
+        "Expected Output:\n",
+        "passed = { \"Rahul\": 75, \"Priya\": 89, \"Rohit\": 65}failed = { \"Amit\": 32, \"Sneha\": 25}\n",
+        "Methods: items(), update()\n",
+        "\n"
+      ],
+      "metadata": {
+        "id": "-7pQJNRX8xHi"
+      },
+      "id": "-7pQJNRX8xHi"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "marks = {\"Rahul\": 75, \"Amit\": 32, \"Priya\": 89, \"Sneha\": 25, \"Rohit\": 65}\n",
+        "\n",
+        "'''passed = {n: m for n, m in marks.items() if m >= 35}\n",
+        "Falied = {n: m for n, m in marks.items() if m < 35}\n",
+        "print(\"Passed = \",passed)\n",
+        "print(\"Falied = \",Falied) '''\n",
+        "\n",
+        "passed = {}\n",
+        "failed = {}\n",
+        "\n",
+        "for n, m in marks.items():\n",
+        "  if m >= 35:\n",
+        "    passed.update({n:m})\n",
+        "  else:\n",
+        "    failed.update({n:m})\n",
+        "\n",
+        "print(\"passed = \",passed)\n",
+        "print(\"failed =\",failed)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "9XuR2qfp9zco",
+        "outputId": "ec7753f8-a0de-467e-eedd-4374c158ca42"
+      },
+      "id": "9XuR2qfp9zco",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "passed =  {'Rahul': 75, 'Priya': 89, 'Rohit': 65}\n",
+            "failed = {'Amit': 32, 'Sneha': 25}\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "9. Character Frequency Counter\n",
+        "Count how many times each character appears in the given string.\n",
+        "Input:\n",
+        "word = \"banana\"\n",
+        "Expected Output:\n",
+        "{ \"b\": 1, \"a\": 3, \"n\": 2}\n",
+        "Method: get()"
+      ],
+      "metadata": {
+        "id": "mEeRJ2nJFBbq"
+      },
+      "id": "mEeRJ2nJFBbq"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "word = \"banana\"\n",
+        "alp = {}\n",
+        "for a in word:\n",
+        "  alp[a] = alp.get(a, 0)+1\n",
+        "\n",
+        "print(alp)\n",
+        "\n",
+        "\n",
+        "\n"
+      ],
+      "metadata": {
+        "id": "Yy7AoAXnFJtH"
+      },
+      "id": "Yy7AoAXnFJtH",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "10. Employee Salary Increment\n",
+        "Increase the salary of employees earning below ₹40,000 by 10%. Keep the remaining\n",
+        "salaries unchanged.\n",
+        "Input:\n",
+        "employees = { \"Rahul\": 30000, \"Amit\": 45000, \"Priya\": 35000, \"Sneha\": 50000}\n",
+        "Expected Output:\n",
+        "{ \"Rahul\": 33000, \"Amit\": 45000, \"Priya\": 38500, \"Sneha\": 50000}\n",
+        "Methods: items(), update()"
+      ],
+      "metadata": {
+        "id": "ngtoWw3nJ45t"
+      },
+      "id": "ngtoWw3nJ45t"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "employees = { \"Rahul\": 30000, \"Amit\": 45000, \"Priya\": 35000, \"Sneha\": 50000}\n",
+        "\n",
+        "for name,sal in employees.items():\n",
+        "  if sal < 40000:\n",
+        "    employees.update({name:int(sal*0.1+sal)})\n",
+        "\n",
+        "print(employees)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "I4xR3AvtJ6BF",
+        "outputId": "c00c7d77-ecc0-4974-c29f-cc596d702026"
+      },
+      "id": "I4xR3AvtJ6BF",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "{'Rahul': 33000, 'Amit': 45000, 'Priya': 38500, 'Sneha': 50000}\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "11. Merge Two Shop Inventories\n",
+        "Two branches of a supermarket maintain separate inventories. Merge both inventories. If a\n",
+        "product exists in both dictionaries, add their quantities.\n",
+        "Input:\n",
+        "shop1 = { \"Rice\": 20, \"Milk\": 10, \"Sugar\": 15}shop2 = { \"Rice\": 30, \"Milk\": 5, \"Oil\":\n",
+        "25}\n",
+        "Expected Output:\n",
+        "{ \"Rice\": 50, \"Milk\": 15, \"Sugar\": 15, \"Oil\": 25}\n",
+        "Methods: get(), items(), copy()"
+      ],
+      "metadata": {
+        "id": "Ki1HDlOE4MNW"
+      },
+      "id": "Ki1HDlOE4MNW"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "shop1 = { \"Rice\": 20, \"Milk\": 10, \"Sugar\": 15}\n",
+        "shop2 = { \"Rice\": 30, \"Milk\": 5, \"Oil\": 25}\n",
+        "shopadd = {}\n",
+        "for shop in (shop1, shop2):\n",
+        "  for n,v in shop.items():\n",
+        "    shopadd[n] = shopadd.get(n,0)+v\n",
+        "\n",
+        "\n",
+        "print(shopadd)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "tpkkJrOA4NfP",
+        "outputId": "dec222e4-0811-427c-cc19-c958e07dc364"
+      },
+      "id": "tpkkJrOA4NfP",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "{'Rice': 50, 'Milk': 15, 'Sugar': 15, 'Oil': 25}\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "12. Group Students by Course\n",
+        "Group student names according to their enrolled courses.\n",
+        "\n",
+        "Input:\n",
+        "students = { \"Rahul\": \"Python\", \"Amit\": \"Java\", \"Priya\": \"Python\", \"Sneha\": \"Data\n",
+        "Science\", \"Rohit\": \"Java\", \"Neha\": \"Data Science\"}\n",
+        "Expected Output:\n",
+        "{ \"Python\": [\"Rahul\", \"Priya\"], \"Java\": [\"Amit\", \"Rohit\"], \"Data Science\": [\"Sneha\",\n",
+        "\"Neha\"]}\n",
+        "Methods: setdefault(), items()"
+      ],
+      "metadata": {
+        "id": "1AhH28HS9wnT"
+      },
+      "id": "1AhH28HS9wnT"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "students = { \"Rahul\": \"Python\", \"Amit\": \"Java\", \"Priya\": \"Python\", \"Sneha\": \"DataScience\", \"Rohit\": \"Java\", \"Neha\": \"Data Science\"}\n",
+        "groud = {}\n",
+        "for n,c in students.items():\n",
+        "  groud.setdefault(c,[]).append(n)\n",
+        "print(groud)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "yFRezWoL91IJ",
+        "outputId": "826c6bba-530d-4b7c-d221-b319394615e3"
+      },
+      "id": "yFRezWoL91IJ",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "{'Python': ['Rahul', 'Priya'], 'Java': ['Amit', 'Rohit'], 'DataScience': ['Sneha'], 'Data Science': ['Neha']}\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "13. Restaurant Billing System\n",
+        "Calculate the customer's total bill using the restaurant menu and order quantities. Apply a\n",
+        "10% discount if the total bill exceeds ₹500.\n",
+        "Input:\n",
+        "menu = { \"Pizza\": 250, \"Burger\": 120, \"Pasta\": 180, \"Coffee\": 80}order = { \"Pizza\": 2,\n",
+        "\"Burger\": 1, \"Coffee\": 2}\n",
+        "Expected Output:\n",
+        "Pizza: 500\n",
+        "Burger: 120\n",
+        "Coffee: 160\n",
+        "\n",
+        "Total Bill: 780\n",
+        "Discount: 78\n",
+        "Final Bill: 702\n",
+        "Methods: get(), items()"
+      ],
+      "metadata": {
+        "id": "0JjwyKXKIZvW"
+      },
+      "id": "0JjwyKXKIZvW"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "menu = { \"Pizza\": 250, \"Burger\": 120, \"Pasta\": 180, \"Coffee\": 80, \"Tea\": 10}\n",
+        "order = { \"Pizza\": 2,\"Burger\": 1, \"Coffee\": 2}\n",
+        "total = 0\n",
+        "for item, qty in order.items():\n",
+        "  cost = menu.get(item,0) * qty\n",
+        "  print(f\"{item}:{cost}\")\n",
+        "  total += cost\n",
+        "\n",
+        "discount = total *0.10 * (total >500)\n",
+        "final = total -discount\n",
+        "\n",
+        "print(f\"Total Bill: {total}\")\n",
+        "print(f\"Discount: {int(discount)}\")\n",
+        "print(f\"Final Bill: {int(final)}\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "2OBwtu4tFJ-_",
+        "outputId": "1761809c-2554-4d35-8fcc-4ed390a098a2"
+      },
+      "id": "2OBwtu4tFJ-_",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Pizza:500\n",
+            "Burger:120\n",
+            "Coffee:160\n",
+            "Total Bill: 780\n",
+            "Discount: 78\n",
+            "Final Bill: 702\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "14. Find Duplicate Elements\n",
+        "Count the frequency of each number in a list and create a dictionary containing only the\n",
+        "repeated elements.\n",
+        "Input:\n",
+        "numbers = [10, 20, 10, 30, 40, 20, 10, 50, 30]\n",
+        "\n",
+        "\n",
+        "Expected Output:\n",
+        "{ 10: 3, 20: 2, 30: 2}\n",
+        "Methods: get(), items()"
+      ],
+      "metadata": {
+        "id": "Q--ysbl3J6Em"
+      },
+      "id": "Q--ysbl3J6Em"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "numbers = [10, 20, 10, 30, 40, 20, 10, 50, 30]\n",
+        "output = {}\n",
+        "for val in numbers:\n",
+        "  output[val] = output.get(val, 0)+1\n",
+        "\n",
+        "print(output)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "6dx-mgb-J8cJ",
+        "outputId": "90784ccb-9349-48ac-b762-4f4978e313bb"
+      },
+      "id": "6dx-mgb-J8cJ",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "{10: 3, 20: 2, 30: 2, 40: 1, 50: 1}\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "15. Bank Account Transaction System\n",
+        "A bank maintains customer account balances using a dictionary. Process deposits and\n",
+        "withdrawals in the given order.\n",
+        "Input:\n",
+        "accounts = { \"ACC101\": 10000, \"ACC102\": 15000, \"ACC103\": 5000}transactions = [\n",
+        "(\"ACC101\", \"deposit\", 2000), (\"ACC102\", \"withdraw\", 3000), (\"ACC103\", \"withdraw\",\n",
+        "8000), (\"ACC101\", \"withdraw\", 1000), (\"ACC104\", \"deposit\", 5000)]\n",
+        "Conditions:\n",
+        "• Deposit increases the account balance.\n",
+        "• Withdrawal decreases the account balance.\n",
+        "• Reject withdrawals if the balance is insufficient.\n",
+        "• Reject transactions for nonexistent accounts.\n",
+        "Expected Output:\n",
+        "ACC101: Deposit Successful\n",
+        "ACC102: Withdrawal Successful\n",
+        "ACC103: Insufficient Balance\n",
+        "ACC101: Withdrawal Successful\n",
+        "ACC104: Account Not Found\n",
+        "\n",
+        "Final Accounts:\n",
+        "{ \"ACC101\": 11000, \"ACC102\": 12000, \"ACC103\": 5000}\n",
+        "Methods: get(), update()"
+      ],
+      "metadata": {
+        "id": "7wNvJWMoLhmB"
+      },
+      "id": "7wNvJWMoLhmB"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "accounts = { \"ACC101\": 10000, \"ACC102\": 15000, \"ACC103\": 5000}\n",
+        "transactions = [ (\"ACC101\", \"deposit\", 2000), (\"ACC102\", \"withdraw\", 3000), (\"ACC103\", \"withdraw\", 8000), (\"ACC101\", \"withdraw\", 1000), (\"ACC104\", \"deposit\", 5000)]\n",
+        "\n",
+        "for acc,kind, amount in transactions:\n",
+        "  balance = accounts.get(acc)\n",
+        "  if balance is None:\n",
+        "    print(f\"{acc}: Account Not Found\")\n",
+        "  elif kind == \"deposit\":\n",
+        "    accounts.update({acc: balance+amount})\n",
+        "    print(f\"{acc} : Deposit Successful\")\n",
+        "  elif balance >= amount:\n",
+        "    accounts.update({acc: balance-amount})\n",
+        "    print(f\"{acc} : Withdrawal Successful\")\n",
+        "  else:\n",
+        "    print(f\"{acc}: Insufficient Balance\")\n",
+        "\n",
+        "print(\"Final Accounts:\",accounts)\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Mk0m7_0iLjIu",
+        "outputId": "b20305ec-ebba-4ded-b3e8-c6e81f11852f"
+      },
+      "id": "Mk0m7_0iLjIu",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "ACC101 : Deposit Successful\n",
+            "ACC102 : Withdrawal Successful\n",
+            "ACC103: Insufficient Balance\n",
+            "ACC101 : Withdrawal Successful\n",
+            "ACC104: Account Not Found\n",
+            "Final Accounts: {'ACC101': 11000, 'ACC102': 12000, 'ACC103': 5000}\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "16. Student Performance Analysis Using Nested Dictionary\n",
+        "Calculate each student's total marks, average marks and result. Also find the class topper\n",
+        "based on total marks.\n",
+        "Input:\n",
+        "students = { \"Rahul\": { \"Python\": 80, \"SQL\": 75, \"ML\": 90 }, \"Priya\": {\n",
+        "\"Python\": 95, \"SQL\": 85, \"ML\": 92 }, \"Amit\": { \"Python\": 35, \"SQL\": 60,\n",
+        "\"ML\": 45 }}\n",
+        "Condition: A student fails if they score below 40 in any subject.\n",
+        "Expected Output:\n",
+        "Student Total Average Result\n",
+        "Rahul 245 81.67 Pass\n",
+        "Priya 272 90.67 Pass\n",
+        "Amit 140 46.67 Fail\n",
+        "Class Topper: Priya\n",
+        "Highest Total: 272\n",
+        "Methods: items(), values(), get(), update()"
+      ],
+      "metadata": {
+        "id": "KHKCP7dnXnOh"
+      },
+      "id": "KHKCP7dnXnOh"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "students = {\n",
+        "    \"Rahul\": {\"Python\": 80, \"SQL\": 75, \"ML\": 90},\n",
+        "    \"Priya\": {\"Python\": 95, \"SQL\": 85, \"ML\": 92},\n",
+        "    \"Amit\":  {\"Python\": 35, \"SQL\": 60, \"ML\": 45},\n",
+        "}\n",
+        "\n",
+        "report = {}\n",
+        "for name, marks in students.items():\n",
+        "    total = sum(marks.values())\n",
+        "    avg = total / len(marks)\n",
+        "    result = \"Fail\" if min(marks.values()) < 40 else \"Pass\"\n",
+        "    report.update({name: {\"total\": total, \"avg\": avg, \"result\": result}})\n",
+        "\n",
+        "print(f\"{'Student':<10}{'Total':<8}{'Average':<10}Result\")\n",
+        "for name, r in report.items():\n",
+        "    print(f\"{name:<10}{r['total']:<8}{r['avg']:<10.2f}{r['result']}\")\n",
+        "\n",
+        "topper = max(report, key=lambda n: report[n].get(\"total\"))\n",
+        "print(\"Class Topper:\", topper)\n",
+        "print(\"Highest Total:\", report[topper].get(\"total\"))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "i_ikRDwTXoYr",
+        "outputId": "63e3a13b-1c33-4f13-9534-bf5843df7a91"
+      },
+      "id": "i_ikRDwTXoYr",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Student   Total   Average   Result\n",
+            "Rahul     245     81.67     Pass\n",
+            "Priya     272     90.67     Pass\n",
+            "Amit      140     46.67     Fail\n",
+            "Class Topper: Priya\n",
+            "Highest Total: 272\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Level 1: Easy – 8 Questions\n",
+        "1. File Type Identification\n",
+        "A computer application identifies the type of file based on its extension.\n",
+        "Extension File type\n",
+        ".pdf Document\n",
+        ".jpg or .png Image\n",
+        ".mp4 Video\n",
+        ".mp3 Audio\n",
+        ".py Python File\n",
+        "Others Unknown File\n",
+        "Input:\n",
+        "filename = \"student_report.pdf\"\n",
+        "Expected Output:\n",
+        "File Type: Document\n",
+        "Concepts: String, endswith(), lower(), if-elif-else.\n",
+        "How to solve: Convert the filename to lowercase and check its extension using the string\n",
+        "method."
+      ],
+      "metadata": {
+        "id": "_9kjTYKeTgI9"
+      },
+      "id": "_9kjTYKeTgI9"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "filename = \"student_report.pndg\"\n",
+        "filename1 =  filename.lower()\n",
+        "\n",
+        "if filename1.endswith(\".pdf\"):\n",
+        "  print(\"Document\")\n",
+        "elif filename1.endswith(\".jpg\") or filename1.endswith(\".png\"): # endswith((\".jpg\", \".png\"))\n",
+        "  print(\"Image\")\n",
+        "elif filename1.endswith(\".mp4\"):\n",
+        "  print(\"Video\")\n",
+        "elif filename1.endswith(\".mp3\"):\n",
+        "  print(\"Audio\")\n",
+        "elif filename1.endswith(\".py\"):\n",
+        "  print(\"Python File\")\n",
+        "else:\n",
+        "  print(\"Unknown File\")\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "PUbJSNQPOrD9",
+        "outputId": "8d44de88-827c-46ba-b0f0-0f47e8a411cc"
+      },
+      "id": "PUbJSNQPOrD9",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Unknown File\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "2. Number of Digits Checker\n",
+        "Accept an integer and identify whether it is a single-digit, two-digit, three-digit or larger\n",
+        "number. Ignore the negative sign when counting digits.\n",
+        "Input:\n",
+        "\n",
+        "Sumit Sir Notes\n",
+        "number = -345\n",
+        "Expected Output:\n",
+        "Three-Digit Number\n",
+        "Concepts: abs(), str(), len(), if-elif-else.\n",
+        "How to solve: Convert the absolute value of the number into a string and check its length."
+      ],
+      "metadata": {
+        "id": "H8pD_o2QVCzu"
+      },
+      "id": "H8pD_o2QVCzu"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "number = 12\n",
+        "number = len(str(abs(number)))\n",
+        "\n",
+        "if number == 1:\n",
+        "    print(\"Single-Digit Number\")\n",
+        "elif number == 2:\n",
+        "    print(\"Two-Digit Number\")\n",
+        "elif number == 3:\n",
+        "    print(\"Three-Digit Number\")\n",
+        "else:\n",
+        "    print(\"Larger Number\")\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MkNpUw1lVD6y",
+        "outputId": "85ebde77-84d7-4606-9e21-8352d60b7df0"
+      },
+      "id": "MkNpUw1lVD6y",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Single-Digit Number\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "3. Mobile Storage Management\n",
+        "A mobile phone displays different notifications based on its remaining storage.\n",
+        "Available storage Notification\n",
+        "50 GB or more Sufficient Storage\n",
+        "20 GB to below 50 GB Normal Storage\n",
+        "5 GB to below 20 GB Low Storage\n",
+        "Below 5 GB Storage Critical\n",
+        "Input:\n",
+        "total_storage = 128\n",
+        "used_storage = 110\n",
+        "Expected Output:\n",
+        "Available Storage: 18 GB\n",
+        "Low Storage\n",
+        "Concepts: Arithmetic operators, comparison operators, if-elif-else.\n",
+        "How to solve: Subtract used storage from total storage and classify the remaining storage."
+      ],
+      "metadata": {
+        "id": "lhvY6IQ-XPVF"
+      },
+      "id": "lhvY6IQ-XPVF"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "total_storage = 128\n",
+        "used_storage = 110\n",
+        "total_storage -= used_storage\n",
+        "\n",
+        "if total_storage >= 50:\n",
+        "  print(\"Available Storage: \",total_storage)\n",
+        "  print(\" Sufficient Storage\")\n",
+        "elif total_storage >= 20:\n",
+        "   print(\"Available Storage: \",total_storage)\n",
+        "   print(\"Noraml Storage\")\n",
+        "elif total_storage >= 5:\n",
+        "   print(\"Available Storage: \",total_storage)\n",
+        "   print(\" Low Storage\")\n",
+        "else:\n",
+        "  print(\"Storage Critical\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "NoCLer2mYX-U",
+        "outputId": "113e9305-3465-418e-b402-2faeb1ab7516"
+      },
+      "id": "NoCLer2mYX-U",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Available Storage:  18\n",
+            " Low Storage\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "4. Common Friends Finder\n",
+        "Two users of a social media application have separate friend lists. Check whether they have\n",
+        "any common friends.\n",
+        "Input:\n",
+        "user1 = {\"Rahul\", \"Amit\", \"Priya\"}\n",
+        "user2 = {\"Sneha\", \"Rahul\", \"Priya\"}\n",
+        "\n",
+        "Sumit Sir Notes\n",
+        "Expected Output:\n",
+        "Common Friends: {'Rahul', 'Priya'}\n",
+        "Total Common Friends: 2\n",
+        "If no common friends exist, print \"No Common Friends\".\n",
+        "Concepts: Set, intersection(), len(), if-else.\n",
+        "How to solve: Find the intersection of both sets and check whether the resulting set is\n",
+        "empty. Set output order may vary."
+      ],
+      "metadata": {
+        "id": "Osyf1FMNbrkJ"
+      },
+      "id": "Osyf1FMNbrkJ"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "user1 = {\"Rahul\", \"Amit\", \"Priya\"}\n",
+        "user2 = {\"Sneha\", \"Rahul\", \"Priya\"}\n",
+        "commuser = { }\n",
+        "\n",
+        "commuser = user1.intersection(user2)\n",
+        "if len(commuser) > 0:\n",
+        "  print(\"Common Friends:\",commuser)\n",
+        "  print(\"Total Common Friends:\",len(commuser))\n",
+        "else:\n",
+        "  print(\"No Common Friends\")\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "eg3qgFUGcnxa",
+        "outputId": "1c42cab3-bd24-4612-e1ab-e5e296898560"
+      },
+      "id": "eg3qgFUGcnxa",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Common Friends: {'Priya', 'Rahul'}\n",
+            "Total Common Friends: 2\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "5. Digital Clock Greeting\n",
+        "Display a greeting based on the current hour in 24-hour format.\n",
+        "Hour Greeting\n",
+        "0–4 Good Night\n",
+        "5–11 Good Morning\n",
+        "12–16 Good Afternoon\n",
+        "17–20 Good Evening\n",
+        "21–23 Good Night\n",
+        "Other values Invalid Hour\n",
+        "Input:\n",
+        "hour = 17\n",
+        "Expected Output:\n",
+        "Good Evening\n",
+        "Concepts: Integer, range comparison, or, if-elif-else.\n",
+        "How to solve: Validate the hour and then compare it against the given time ranges."
+      ],
+      "metadata": {
+        "id": "JybDjsbdfs3c"
+      },
+      "id": "JybDjsbdfs3c"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "hour = 18\n",
+        "if hour < 0 and hour > 23:\n",
+        "  print(\"Invalid Hour\")\n",
+        "elif hour <= 4 or hour >=23:\n",
+        "  print(\"Good NIGHT\")\n",
+        "elif hour <= 11:\n",
+        "  print(\"Good Morning\")\n",
+        "elif hour <= 16:\n",
+        "  print(\"Good Afternoon\")\n",
+        "else:\n",
+        "  print(\"Good Evening\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "BPR3MsQYfp2D",
+        "outputId": "aa7d73bf-65a5-41ff-e061-05106e4eb778"
+      },
+      "id": "BPR3MsQYfp2D",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Good Evening\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "6. Duplicate-Free List Checker\n",
+        "Check whether a list contains duplicate elements. If duplicates exist, display the number of\n",
+        "extra repeated occurrences.\n",
+        "Input:\n",
+        "\n",
+        "\n",
+        "numbers = [10, 20, 30, 20, 40, 10]\n",
+        "Expected Output:\n",
+        "Duplicates Found\n",
+        "Duplicate Occurrences: 2\n",
+        "Concepts: List, set, type conversion, len(), if-else.\n",
+        "How to solve: Convert the list into a set and compare their lengths."
+      ],
+      "metadata": {
+        "id": "mqm1wy_Om8l9"
+      },
+      "id": "mqm1wy_Om8l9"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "numbers = [10, 20, 30, 20, 40, 10]\n",
+        "\n",
+        "unique = set(numbers) # cannot store duplicate values\n",
+        "value = len(unique) - len(numbers)\n",
+        "if len(numbers) != len(unique):\n",
+        "  print(\"Duplicates Found \")\n",
+        "  print(\"Duplicate Occurrences :\",abs(value))\n",
+        "else:\n",
+        "  print(\"No Duplicates Found\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "bNyq2_wim96w",
+        "outputId": "8d353dca-0f82-4c7a-93d4-651782e4ca6a"
+      },
+      "id": "bNyq2_wim96w",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Duplicates Found \n",
+            "Duplicate Occurrences : 2\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "7. Email Domain Classification\n",
+        "Classify an email address according to its domain.\n",
+        "Domain Classification\n",
+        "gmail.com Personal Email\n",
+        "outlook.com Personal Email\n",
+        "company.com Corporate Email\n",
+        "university.edu Educational Email\n",
+        "Other domains Unknown Domain\n",
+        "Input:\n",
+        "email = \"rahul@company.com\"\n",
+        "Expected Output:\n",
+        "Corporate Email\n",
+        "Concepts: String, split(), lower(), indexing, membership operator, if-elif-else.\n",
+        "How to solve: Extract the domain after @ and compare it with the supported domains.\n",
+        "Reject input without exactly one @ or with an empty username or domain."
+      ],
+      "metadata": {
+        "id": "rDYI3fx_rLiS"
+      },
+      "id": "rDYI3fx_rLiS"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "'''email = \"#rahul@@company.com\"\n",
+        "email = email.lower()\n",
+        "\n",
+        "if email.endswith(\"@gmail.com\"):\n",
+        "  print(\"Personal Email\")\n",
+        "elif email.endswith(\"@outlook.com\"):\n",
+        "  print(\"Personal Email\")\n",
+        "elif email.endswith(\"@company.com\"):\n",
+        "  print(\"Corporate Email\")\n",
+        "elif email.endswith(\"university.edu\"):\n",
+        "  print(\"Educational Email\")\n",
+        "else:\n",
+        "  print(\"Unknown Domain\") '''\n",
+        "\n",
+        "email = \"rahul@company.com\"\n",
+        "email = email.strip().lower()\n",
+        "part = email.split(\"@\")\n",
+        "if email.count(\"@\")!=1 or part[0] == \"\" or part[1] ==\"\":\n",
+        "  print(\"Invalid Email\")\n",
+        "else:\n",
+        "  domain = part[1]\n",
+        "\n",
+        "if domain in [\"gamil.com\",\"outlook.com\"]:\n",
+        "  print(\"Personal Email\")\n",
+        "elif domain in \"company.com\":\n",
+        "  print(\"Corporate Email\")\n",
+        "elif domain in \"university.edu\":\n",
+        "  print(\"Educational Email\")\n",
+        "else:\n",
+        "  print(\"Unknown Domain\")\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "twW2kEDpsu3R",
+        "outputId": "1cca168a-7d41-4d7b-b4c7-aa8243bac961"
+      },
+      "id": "twW2kEDpsu3R",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Corporate Email\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "8. List Operation Decision\n",
+        "Given two lists, perform an operation based on their element data types.\n",
+        "\n",
+        "Sumit Sir Notes\n",
+        "Condition Operation\n",
+        "All elements are integers Calculate combined sum\n",
+        "All elements are strings Concatenate both lists\n",
+        "All elements are floats Calculate combined average\n",
+        "Other types or mixed types Display unsupported data types\n",
+        "Input:\n",
+        "a = [\"Python\", \"Java\"]\n",
+        "b = [\"SQL\", \"HTML\"]\n",
+        "Expected Output:\n",
+        "['Python', 'Java', 'SQL', 'HTML']\n",
+        "Concepts: List, map(), type(), set(), sum(), if-elif-else.\n",
+        "How to solve: Combine both lists and identify their unique element data types. Handle an\n",
+        "entirely empty combined list separately."
+      ],
+      "metadata": {
+        "id": "2HsKrY0cYzP4"
+      },
+      "id": "2HsKrY0cYzP4"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "a = [\"Python\", \"Java\",2]\n",
+        "b = [\"SQL\", \"HTML\"]\n",
+        "combined = a + b\n",
+        "types = set(map(type, combined))\n",
+        "if not combined:\n",
+        "  print(\"Empty List\")\n",
+        "elif types == {int}:\n",
+        "  print(\"Combined Sum :\",sum(combined))\n",
+        "elif types == {str}:\n",
+        "  print(\"combined sting :\",combined)\n",
+        "elif types == {float}:\n",
+        "  print(\"average is: \",sum(combined)/len(combined))\n",
+        "else:\n",
+        "  print(\"Unsupported Data Types:\", types)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ODFnNkclZFJ0",
+        "outputId": "a3014960-4ba6-4177-a6e4-15fb88ad266d"
+      },
+      "id": "ODFnNkclZFJ0",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Unsupported Data Types: {<class 'int'>, <class 'str'>}\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Level 2: Medium – 9 Questions\n",
+        "9. Courier Package Classification\n",
+        "A courier company calculates delivery charges based on package weight.\n",
+        "Package weight Delivery charge\n",
+        "Up to 1 kg ₹50\n",
+        "Above 1 kg to 5 kg ₹100\n",
+        "Above 5 kg to 10 kg ₹200\n",
+        "Above 10 kg ₹350\n",
+        "If the customer requests express delivery, add ₹100 to the delivery charge. Reject zero or\n",
+        "negative weights.\n",
+        "Input:\n",
+        "weight = 7\n",
+        "express_delivery = True\n",
+        "Expected Output:\n",
+        "\n",
+        "Sumit Sir Notes\n",
+        "Delivery Charge: 200\n",
+        "Express Charge: 100\n",
+        "Total Charge: 300\n",
+        "Concepts: if-elif-else, independent if-else, Boolean values, arithmetic operators.\n",
+        "How to solve: First determine the delivery charge based on weight. Then separately check\n",
+        "whether express delivery is requested."
+      ],
+      "metadata": {
+        "id": "GQ42Dl1Og6Qu"
+      },
+      "id": "GQ42Dl1Og6Qu"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "'''weight = -1\n",
+        "weights = abs(weight)\n",
+        "\n",
+        "express_delivery = False\n",
+        "exp_dev_amount = 100\n",
+        "tatal = 0\n",
+        "if express_delivery == True:\n",
+        "  if weights <= 1 :\n",
+        "     ch =50\n",
+        "     print(\"Delivery Charge:\",ch)\n",
+        "     print(\"Express Charge: \",exp_dev_amount)\n",
+        "     print(f\"Total Charge:{ch + exp_dev_amount}\")\n",
+        "  elif weights <= 5:\n",
+        "          ch = 100\n",
+        "          print(\"Delivery Charge:\",ch)\n",
+        "  elif weights <= 10:\n",
+        "    ch = 200\n",
+        "    print(\"Delivery Charge:\",ch)\n",
+        "  elif weights > 10:\n",
+        "     ch = 350\n",
+        "     print(\"Delivery Charge:\",ch)\n",
+        "else:\n",
+        "  if weights <= 1 :\n",
+        "     ch =50\n",
+        "     print(\"Delivery Charge:\",ch)\n",
+        "  elif weights <= 5:\n",
+        "          ch = 100\n",
+        "          print(\"Delivery Charge:\",ch)\n",
+        "  elif weights <= 10:\n",
+        "    ch = 200\n",
+        "    print(\"Delivery Charge:\",ch)\n",
+        "  elif weights > 10:\n",
+        "     ch = 350\n",
+        "     print(\"Delivery Charge:\",ch)'''\n",
+        "\n",
+        "\n",
+        "weight = 900\n",
+        "express_delivery = True\n",
+        "\n",
+        "if weight <= 0:\n",
+        "  print(\"Invalid Weight\")\n",
+        "else:\n",
+        "  if weight <=1:\n",
+        "    delivery = 50\n",
+        "  elif weight <= 5:\n",
+        "    delivery = 100\n",
+        "  elif weight <= 10:\n",
+        "    delivery = 200\n",
+        "  else:\n",
+        "    delivery = 350\n",
+        "\n",
+        "  express =0\n",
+        "  if express_delivery:\n",
+        "    express = 100\n",
+        "  total = delivery + express\n",
+        "\n",
+        "  print(\"Delivery Charge:\", delivery)\n",
+        "  print(\"Express Charge:\", express)\n",
+        "  print(\"Total Charge:\", total)\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "mn2s58T-g7Yv",
+        "outputId": "a8fdfba0-bb74-4959-9100-b855bae7e7cb"
+      },
+      "id": "mn2s58T-g7Yv",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Delivery Charge: 350\n",
+            "Express Charge: 100\n",
+            "Total Charge: 450\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "10. Online Game Level Classification\n",
+        "A gaming application assigns a player rank based on total experience points (XP).\n",
+        "Experience points Rank\n",
+        "Below 500 Bronze\n",
+        "500–999 Silver\n",
+        "1000–1999 Gold\n",
+        "2000–4999 Platinum\n",
+        "5000 and above Diamond\n",
+        "Players with a win rate of at least 80% receive an additional 500 XP before rank classification.\n",
+        "Input:\n",
+        "player = {\n",
+        "\"name\": \"Rahul\",\n",
+        "\"xp\": 1800,\n",
+        "\"win_rate\": 85\n",
+        "}\n",
+        "Expected Output:\n",
+        "Bonus XP: 500\n",
+        "Total XP: 2300\n",
+        "Player Rank: Platinum\n",
+        "Concepts: Dictionary, get(), update(), if-else, if-elif-else.  \n",
+        "How to solve: Calculate bonus XP first, update the dictionary and then classify the player's\n",
+        "rank."
+      ],
+      "metadata": {
+        "id": "s-7cJvgqq3U-"
+      },
+      "id": "s-7cJvgqq3U-"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "player = {\n",
+        "\"name\": \"Rahul\",\n",
+        "\"xp\": 1800,\n",
+        "\"win_rate\": 80\n",
+        "}\n",
+        "\n",
+        "if player.get(\"win_rate\",0)>=80:\n",
+        "   bonus = 500\n",
+        "   player.update({\"xp\":player[\"xp\"]+500})\n",
+        "\n",
+        "print(\"Bonus: \",bonus)\n",
+        "\n",
+        "xp = player.get(\"xp\")\n",
+        "\n",
+        "if xp < 500:\n",
+        "      rank = \"Bronze\"\n",
+        "elif xp <= 999:\n",
+        "      rank = \"Silver\"\n",
+        "elif xp <= 1999:\n",
+        "      rank = \"Gold\"\n",
+        "elif xp <= 4999:\n",
+        "      rank = \"Platinum\"\n",
+        "else:\n",
+        "      rank = \"Diamond\"\n",
+        "\n",
+        "print(\"Total XP:\", xp)\n",
+        "print(\"Rank:\", rank)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "TXax2TSQq-Qn",
+        "outputId": "35460950-ebcf-46aa-f950-a7fe82ffb1bf"
+      },
+      "id": "TXax2TSQq-Qn",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Bonus:  500\n",
+            "Total XP: 2300\n",
+            "Rank: Platinum\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "11. Smart Washing Machine Mode Selector\n",
+        "A washing machine selects its washing mode based on fabric type.\n",
+        "Fabric Washing mode Duration\n",
+        "Cotton Normal Wash 60 minutes\n",
+        "Silk Gentle Wash 30 minutes\n",
+        "Wool Delicate Wash 40 minutes\n",
+        "Denim Heavy Wash 90 minutes\n",
+        "If clothes are heavily dirty, add 20 minutes to the washing duration. Reject unsupported\n",
+        "fabric types.\n",
+        "Input:\n",
+        "fabric = \"Cotton\"\n",
+        "heavily_dirty = True\n",
+        "Expected Output:\n",
+        "Washing Mode: Normal Wash\n",
+        "Total Duration: 80 Minutes\n",
+        "Concepts: String, lower(), Boolean, if-elif-else, nested conditions.\n",
+        "How to solve: Identify the fabric type, assign the washing duration and check the additional\n",
+        "washing requirement."
+      ],
+      "metadata": {
+        "id": "0Torh2JuvLC4"
+      },
+      "id": "0Torh2JuvLC4"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "fabrics = \"Cotton\"\n",
+        "fabric = fabrics.strip().lower()\n",
+        "heavily_dirty = True\n",
+        "\n",
+        "if fabric == \"cotton\":\n",
+        "    Washing_mode = \"Normal Wash\"\n",
+        "    Duration = 60\n",
+        "elif fabric == \"silk\":\n",
+        "    Washing_mode = \"Gentle Wash\"\n",
+        "    Duration = 30\n",
+        "elif fabric == \"wool\":\n",
+        "    Washing_mode = \"Delicate Wash\"\n",
+        "    Duration = 40\n",
+        "elif fabric == \"denim\":\n",
+        "    Washing_mode = \"Heavy Wash\"\n",
+        "    Duration = 90\n",
+        "else:\n",
+        "    print(\"unsupported fabric type\")\n",
+        "    Washing_mode = None\n",
+        "    Duration = 0\n",
+        "\n",
+        "if heavily_dirty:\n",
+        "    time = Duration + 20\n",
+        "else:\n",
+        "    time = Duration\n",
+        "\n",
+        "print(\"Washing Mode:\", Washing_mode)\n",
+        "print(f\"Total Duration: {time} minutes\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "C84SQJKrvOCv",
+        "outputId": "bd235c11-d9d2-4a61-c133-53ad36c58211"
+      },
+      "id": "C84SQJKrvOCv",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Washing Mode: Normal Wash\n",
+            "Total Duration: 80 minutes\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "12. Subscription Plan Recommendation\n",
+        "A streaming platform recommends a subscription based on the customer's budget.\n",
+        "Budget Available plan\n",
+        "Below ₹199 No Plan Available\n",
+        "₹199–398 Mobile Plan\n",
+        "₹399–598 Standard Plan\n",
+        "₹599 and above Premium Plan\n",
+        "\n",
+        "Sumit Sir Notes\n",
+        "The customer can request multiple-device support. Only Standard and Premium plans\n",
+        "support multiple devices.\n",
+        "Input:\n",
+        "budget = 300\n",
+        "multiple_devices = True\n",
+        "Expected Output:\n",
+        "Available Plan: Mobile Plan\n",
+        "Multiple Devices Not Supported\n",
+        "Upgrade Required\n",
+        "Concepts: Nested if-else, if-elif-else, logical operators.\n",
+        "How to solve: Identify the affordable plan first. Then verify whether the selected plan\n",
+        "supports the customer's requirements."
+      ],
+      "metadata": {
+        "id": "B97ac9bLwquB"
+      },
+      "id": "B97ac9bLwquB"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "budget = 1300\n",
+        "multiple_devices = True\n",
+        "\n",
+        "if budget < 199:\n",
+        "  Available_plan = \"No Plan Available\"\n",
+        "  Multiple_Devices = \"Not Supported\"\n",
+        "elif budget <= 398:\n",
+        "  Available_plan = \"Mobile Plan\"\n",
+        "  Multiple_Devices = \"Not Supported\"\n",
+        "elif budget <= 598:\n",
+        "  Available_plan = \"Standard Plan\"\n",
+        "  if multiple_devices:\n",
+        "    Multiple_Devices = \"Supported\"\n",
+        "else:\n",
+        "  Available_plan = \"Premium Plan\"\n",
+        "  if multiple_devices:\n",
+        "    Multiple_Devices = \"Supported\"\n",
+        "\n",
+        "print(\"Available Plan:\",Available_plan)\n",
+        "print(\"Multiple Devices :\",Multiple_Devices)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "iOEujEdixwdF",
+        "outputId": "20cc7a79-8342-4158-efa5-4da4ab496138"
+      },
+      "id": "iOEujEdixwdF",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Available Plan: Premium Plan\n",
+            "Multiple Devices : Supported\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "13. Data Type-Based Processing System\n",
+        "Create a program that performs different operations depending on the input object's data\n",
+        "type.\n",
+        "Data type Operation\n",
+        "Integer Calculate square\n",
+        "Float Round to two decimal places\n",
+        "String Convert into uppercase\n",
+        "List Display number of elements\n",
+        "Tuple Convert into list\n",
+        "Set Display unique element count\n",
+        "Dictionary Display all keys\n",
+        "Other Unsupported Data Type\n",
+        "Input:\n",
+        "data = {\"name\": \"Amit\", \"age\": 25, \"city\": \"Pune\"}\n",
+        "Expected Output:\n",
+        "['name', 'age', 'city']\n",
+        "\n",
+        "Sumit Sir Notes\n",
+        "Concepts: type(), round(), upper(), len(), keys(), type conversion, if-elif-else.\n",
+        "How to solve: Identify the exact data type using type() and execute its corresponding\n",
+        "operation."
+      ],
+      "metadata": {
+        "id": "4VfnKsyX08L6"
+      },
+      "id": "4VfnKsyX08L6"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "data = {\"name\": \"Amit\", \"age\": 25, \"city\": \"Pune\"}\n",
+        "\n",
+        "if type(data) == int:\n",
+        "  data = data ** data\n",
+        "  print(data)\n",
+        "elif type(data) == float:\n",
+        "  data = round(data,2)\n",
+        "  print(data)\n",
+        "elif type(data) ==str:\n",
+        "  data = data.upper()\n",
+        "  print(data)\n",
+        "elif type(data) == list:\n",
+        "  data = len(data)\n",
+        "elif type(data) == tuple:\n",
+        "  data = list(data)\n",
+        "  print(data)\n",
+        "elif type(data) == set:\n",
+        "  data = len(data)\n",
+        "  print(data)\n",
+        "elif type(data) == dict:\n",
+        "  data = list(data.keys())\n",
+        "  print(data)\n",
+        "else:\n",
+        "  print(\"Unsupported Data Type\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "FHl9Shte1swD",
+        "outputId": "8a6ba7d7-28ad-40e7-8066-719ff45befba"
+      },
+      "id": "FHl9Shte1swD",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "['name', 'age', 'city']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "14. Online Learning Progress Tracker\n",
+        "An e-learning platform classifies course progress based on completed lessons.\n",
+        "Completion percentage Status\n",
+        "0% Not Started\n",
+        "Above 0% to below 25% Beginner\n",
+        "25% to below 75% In Progress\n",
+        "75% to below 100% Almost Completed\n",
+        "100% Course Completed\n",
+        "A certificate is issued only when the course is completed and examination marks are at least\n",
+        "60\n",
+        "Input:\n",
+        "total_lessons = 40\n",
+        "completed_lessons = 40\n",
+        "exam_marks = 55\n",
+        "Expected Output:\n",
+        "Course Progress: 100.0%\n",
+        "Course Completed\n",
+        "Certificate Not Eligible\n",
+        "Concepts: Arithmetic operators, if-elif-else, nested if-else, logical operators.\n",
+        "How to solve: Calculate the completion percentage, identify the course status and check\n",
+        "certificate eligibility."
+      ],
+      "metadata": {
+        "id": "lkF68McV87ax"
+      },
+      "id": "lkF68McV87ax"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "total_lessons = 40\n",
+        "completed_lessons = 19\n",
+        "exam_marks = 55\n",
+        "C_P = (completed_lessons/total_lessons)*100\n",
+        "\n",
+        "if C_P == 0:\n",
+        "  Status = \"Not Started\"\n",
+        "elif C_P <25:\n",
+        "  Status = \"Beginner\"\n",
+        "elif C_P <75:\n",
+        "  Status = \"In Progress\"\n",
+        "elif C_P < 100:\n",
+        "  Status =\"Almost Completed\"\n",
+        "else:\n",
+        "  Status =\"Course Completed\"\n",
+        "  if exam_marks >= 60:\n",
+        "    p = \"Certificate Eligible\"\n",
+        "  else:\n",
+        "    p = \"Certificate Not Eligible\"\n",
+        "\n",
+        "print(f\"Course Progress: {int(C_P)}%\")\n",
+        "print(Status)\n",
+        "print(p)\n",
+        "\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "hH1D4fvz88dT",
+        "outputId": "d5a4ca3c-5894-4f55-8aa3-4e8b7c4b647d"
+      },
+      "id": "hH1D4fvz88dT",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Course Progress: 47%\n",
+            "In Progress\n",
+            "Certificate Not Eligible\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "15. Smart Refrigerator Inventory System\n",
+        "A smart refrigerator stores food quantities using a dictionary.\n",
+        "Input:\n",
+        "food = {\n",
+        "\n",
+        "\"Milk\": 2,\n",
+        "\"Eggs\": 12,\n",
+        "\"Bread\": 0,\n",
+        "\"Butter\": 1\n",
+        "}\n",
+        "\n",
+        "item = \"Eggs\"\n",
+        "required_quantity = 5\n",
+        "Conditions:\n",
+        "Situation Action\n",
+        "Item does not exist Item Not Found\n",
+        "Requested quantity is zero or negative Invalid Quantity\n",
+        "Available quantity is zero Out of Stock\n",
+        "Requested quantity exceeds stock Insufficient Quantity\n",
+        "Sufficient quantity Remove requested quantity\n",
+        "After successful removal, generate a restocking alert if the remaining quantity is below 3.\n",
+        "Expected Output:\n",
+        "Item Available\n",
+        "Quantity Used: 5\n",
+        "Remaining Quantity: 7\n",
+        "Concepts: Dictionary, get(), update(), membership operators, nested if-else.\n",
+        "How to solve: Validate the item and requested quantity, check availability and update the\n",
+        "dictionary."
+      ],
+      "metadata": {
+        "id": "agZbiN-cJj-G"
+      },
+      "id": "agZbiN-cJj-G"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "food = {\n",
+        "\"Milk\": 2,\n",
+        "\"Eggs\": 12,\n",
+        "\"Bread\": 0,\n",
+        "\"Butter\": 1\n",
+        "}\n",
+        "\n",
+        "item = \"Eggs\"\n",
+        "required_quantity = 2\n",
+        "\n",
+        "if item not in food:                # food.get(item):\n",
+        "  print(\"Item  Not Available\")\n",
+        "elif required_quantity <= 0:\n",
+        "  print(\"Invalid Quantity\")\n",
+        "elif food[item] == 0:\n",
+        "  print(\"Out of Stock\")\n",
+        "elif  required_quantity > food[item]:\n",
+        "  print(\"Insufficient Quantity\")\n",
+        "else:\n",
+        "   food[item] -= required_quantity\n",
+        "   print(\"Item Available\")\n",
+        "   print(\"Quantity Used:\",required_quantity)\n",
+        "   print(\"Remaining Quantity:\", food[item])\n",
+        "\n",
+        "   if food[item] < 3:\n",
+        "    print(\"Restocking Alert\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "g1vLYip4Jk6A",
+        "outputId": "2df97f7b-157f-4a79-b018-34fba38dac59"
+      },
+      "id": "g1vLYip4Jk6A",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Item Available\n",
+            "Quantity Used: 2\n",
+            "Remaining Quantity: 10\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "20. Suspicious Banking Transaction Detection\n",
+        "A bank uses a rule-based system to identify suspicious transactions. Each satisfied condition\n",
+        "increases the risk score independently.\n",
+        "Condition Risk points\n",
+        "Transaction amount above ₹50,000 +30\n",
+        "Transaction during midnight hours (12 AM–5:59 AM) +20\n",
+        "New device detected +25\n",
+        "International transaction +25\n",
+        "More than five transactions in an hour +20\n",
+        "Risk classification:\n",
+        "Risk score Classification\n",
+        "0–29 Low Risk\n",
+        "30–59 Medium Risk\n",
+        "60–89 High Risk\n",
+        "90 and above Critical Risk\n",
+        "Input:\n",
+        "amount = 75000\n",
+        "\n",
+        "\n",
+        "transaction_hour = 2\n",
+        "new_device = True\n",
+        "international = True\n",
+        "transaction_count = 7\n",
+        "Expected output:\n",
+        "High Transaction Amount: +30\n",
+        "Unusual Transaction Time: +20\n",
+        "New Device Detected: +25\n",
+        "International Transaction: +25\n",
+        "High Transaction Frequency: +20\n",
+        "\n",
+        "Total Risk Score: 120\n",
+        "Classification: Critical Risk\n",
+        "\n",
+        "This final problem introduces students to the concept of a rule-based fraud detection\n",
+        "system, using only Python if statements and arithmetic operations."
+      ],
+      "metadata": {
+        "id": "vSkBFNp6f74C"
+      },
+      "id": "vSkBFNp6f74C"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "amount = 1000\n",
+        "transaction_hour = -1\n",
+        "new_device = False\n",
+        "international = False\n",
+        "transaction_count = 1\n",
+        "Risk = 0\n",
+        "\n",
+        "if amount > 50000:\n",
+        "  Risk += 30\n",
+        "\n",
+        "if 0 < transaction_hour < 6:\n",
+        "  Risk += 20\n",
+        "\n",
+        "if new_device:\n",
+        "  Risk += 25\n",
+        "\n",
+        "if international:\n",
+        "  Risk += 25\n",
+        "\n",
+        "if transaction_count > 5:\n",
+        "  Risk += 20\n",
+        "\n",
+        "\n",
+        "print(\"Total Risk Score:\", Risk)\n",
+        "\n",
+        "if  Risk < 29:\n",
+        "  print(\"Classification: Low Risk\")\n",
+        "elif Risk < 59:\n",
+        "  print(\"Classification: Medium Risk\")\n",
+        "elif Risk < 89:\n",
+        "  print(\"Classification: High Risk\")\n",
+        "else:\n",
+        "  print(\"Classification: Critical Risk\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Doo7sfAkgBnT",
+        "outputId": "809320b9-dfd7-404b-dbd4-701d55b973e3"
+      },
+      "id": "Doo7sfAkgBnT",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Total Risk Score: 0\n",
+            "Classification: Low Risk\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "list1 = [1, 2, 3, 4, 5, 6, 7, 8, 9]\n",
+        "list2 = []\n",
+        "for x in list1:\n",
+        "  if x % 2 == 0:\n",
+        "    list2.append(x)\n",
+        "print(list2)\n",
+        "\n",
+        "'''even_list = [x for x in list1 if x % 2 == 0]\n",
+        "even_list '''"
+      ],
+      "metadata": {
+        "id": "yLnNoWDrZxNb",
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 53
+        },
+        "outputId": "765328fb-82f8-45d4-c3bd-46a80c5823ba"
+      },
+      "id": "yLnNoWDrZxNb",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[2, 4, 6, 8]\n"
+          ]
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "'even_list = [x for x in list1 if x % 2 == 0]\\neven_list '"
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "string"
+            }
+          },
+          "metadata": {},
+          "execution_count": 5
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "list2 = [\"apple\", 123, \"banana\", \"hi!\", 42]\n",
+        "list3 = [x for x in list2 if type(x) == int ]\n",
+        "list3\n",
+        "\n",
+        "\n",
+        "'''alpha_items = [x for x in list2 if isinstance(x, str) and x.isalpha()]\n",
+        "# alpha_items -> ['apple', 'banana']'''"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 36
+        },
+        "id": "07ms6hnu4JE9",
+        "outputId": "ac9ccb41-099a-4925-9b10-7715593a5466"
+      },
+      "id": "07ms6hnu4JE9",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "\"alpha_items = [x for x in list2 if isinstance(x, str) and x.isalpha()]\\n# alpha_items -> ['apple', 'banana']\""
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "string"
+            }
+          },
+          "metadata": {},
+          "execution_count": 15
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "list2 = [\"apple\", 123, \"banana\", \"hi!\", 42]\n",
+        "list3 = [x for x in list2 if type(x) == int]\n",
+        "list3"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "A-5-U-S4P7BD",
+        "outputId": "8cf7be10-ad43-4eee-abba-129bda435756"
+      },
+      "id": "A-5-U-S4P7BD",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[123, 42]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 1
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "task = [\"Sumit@1234\", \"Bushra123\", \"Ravi\", \"123434\", \"Deva\", \"12332\"]\n",
+        "result = [x for x in task if x.isalnum() or  x.isalpha()]  # if x.isalpha() and x.isdigit(). => true condition like act\n",
+        "result"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "PHFE0O4EQFb-",
+        "outputId": "8b61e7f5-d61c-4bdd-f4f5-f1a9fa1dbde6"
+      },
+      "id": "PHFE0O4EQFb-",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "['Bushra123', 'Ravi', '123434', 'Deva', '12332']"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 9
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "dicts = {\n",
+        "    \"Math\": 94,\n",
+        "    \"Science\": 23,\n",
+        "    \"Machine Learning\": 33,\n",
+        "    \"Deep Learning\": 10,\n",
+        "    \"NLP\": 78,\n",
+        "    \"AI\": 89,\n",
+        "}\n",
+        "\n",
+        "student = {i:(\"pass\" if x > 35 else \"fail\") for i,x in dicts.items()}\n",
+        "student"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "B1aBwRuNTJtC",
+        "outputId": "1795157e-e211-4ead-e419-70763ed0a9bf"
+      },
+      "id": "B1aBwRuNTJtC",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "{'Math': 'pass',\n",
+              " 'Science': 'fail',\n",
+              " 'Machine Learning': 'fail',\n",
+              " 'Deep Learning': 'fail',\n",
+              " 'NLP': 'pass',\n",
+              " 'AI': 'pass'}"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 19
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# Python while **Loop** – 15 Practice Questions"
+      ],
+      "metadata": {
+        "id": "6tIFYp4pVfcj"
+      },
+      "id": "6tIFYp4pVfcj"
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Level 1: Easy (7 Questions)\n",
+        "1. Print Numbers in Reverse Order\n",
+        "Accept a number from the user and print all numbers from that number to 1.\n",
+        "Input:\n",
+        "number = 8\n",
+        "Expected Output:\n",
+        "8 7 6 5 4 3 2 1\n",
+        "Concepts: Initialization, decrement, condition checking.\n",
+        "Hint: Decrease the number by one after every iteration."
+      ],
+      "metadata": {
+        "id": "ocpR-a_xVwLy"
+      },
+      "id": "ocpR-a_xVwLy"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "number  = int(input(\"Enter the number :\"))\n",
+        "i = 0\n",
+        "while i < number:\n",
+        "\n",
+        "  print(number - i,end=\" \") # 8 - 7 => 1 ,\n",
+        "  i += 1\n",
+        "\n",
+        "\n",
+        " # print(*range(12,0,-1),sep=\"\\n\")\n",
+        "\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "rQhT-903VzSZ",
+        "outputId": "10100902-e666-4839-aabc-e7f52c357726"
+      },
+      "id": "rQhT-903VzSZ",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter the number :12\n",
+            "12 11 10 9 8 7 6 5 4 3 2 1 "
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "2. Calculate the Product of Digits\n",
+        "Calculate the product of all digits in a positive integer without converting it into a string.\n",
+        "Input:\n",
+        "number = 2345\n",
+        "Expected Output:\n",
+        "Product: 120\n",
+        "Concepts: Modulus %, floor division //, accumulator.\n",
+        "Hint: Extract the last digit and multiply it with the previous result."
+      ],
+      "metadata": {
+        "id": "8uwep9whZOQV"
+      },
+      "id": "8uwep9whZOQV"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "number = 2345\n",
+        "product_value = 1\n",
+        "while number >0 :\n",
+        "  value = number % 10\n",
+        "  product_value *= value\n",
+        "  number //= 10\n",
+        "print(product_value)\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "m1TWYk7OZPDF",
+        "outputId": "11c4f3e9-6d8a-452f-b0e4-3c70798fbf49"
+      },
+      "id": "m1TWYk7OZPDF",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "120\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "3. Count Positive, Negative and Zero Values\n",
+        "Count positive numbers, negative numbers and zeros in a list.\n",
+        "\n",
+        "Sumit Sir Notes\n",
+        "Input:\n",
+        "numbers = [10, -5, 0, 20, -8, 0, 30, -12]\n",
+        "Expected Output:\n",
+        "Positive Numbers: 3\n",
+        "Negative Numbers: 3\n",
+        "Zeros: 2\n",
+        "Concepts: List indexing, len(), counters, if-elif-else.\n",
+        "Hint: Maintain three separate counter variables."
+      ],
+      "metadata": {
+        "id": "FoKyD8guc-SX"
+      },
+      "id": "FoKyD8guc-SX"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "numbers = [10, -5, 0, 20, -8, 0, 30, -12]\n",
+        "i = 0\n",
+        "positive = 0\n",
+        "zero = 0\n",
+        "negative = 0\n",
+        "while i < len(numbers):\n",
+        "  if numbers[i] > 0:\n",
+        "    positive += 1\n",
+        "  elif numbers[i] == 0:\n",
+        "    zero += 1\n",
+        "  else:\n",
+        "    negative += 1\n",
+        "  i += 1\n",
+        "\n",
+        "print(\"Positive Numbers:\",positive)\n",
+        "print(\"Negative Numbers:\",negative)\n",
+        "print(\"Zeros:\",zero)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "XPjLwpTmc_hg",
+        "outputId": "762989ba-dc97-4dce-e3a6-bdafd2a8c452"
+      },
+      "id": "XPjLwpTmc_hg",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Positive Numbers: 3\n",
+            "Negative Numbers: 3\n",
+            "Zeros: 2\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "4. Find the Largest Digit\n",
+        "Find the largest digit in a positive integer without using max() or string conversion.\n",
+        "Input:\n",
+        "number = 583926\n",
+        "Expected Output:\n",
+        "Largest Digit: 9\n",
+        "Concepts: %, //, comparison operators.\n",
+        "Hint: Compare every extracted digit with the largest digit found so far."
+      ],
+      "metadata": {
+        "id": "Cq3lMwariQ3i"
+      },
+      "id": "Cq3lMwariQ3i"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "number = 58326\n",
+        "largest_d = 0\n",
+        "while number > 0:\n",
+        "  value = number % 10\n",
+        "  if value > largest_d:\n",
+        "    largest_d = value\n",
+        "  number //= 10\n",
+        "\n",
+        "print(largest_d)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Ownx0E0aiR7h",
+        "outputId": "10ff8b00-a340-4559-f26a-bbf177b2bb17"
+      },
+      "id": "Ownx0E0aiR7h",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "8\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "dgJ4l9NMlH-1"
+      },
+      "id": "dgJ4l9NMlH-1",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "largest_d = 7\n",
+        "value = 1\n",
+        "largest_d = largest_d > value\n",
+        "print(largest_d)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Jk7deBOKjwpW",
+        "outputId": "bfdb233a-9820-4970-c307-c4d37f1e4e2d"
+      },
+      "id": "Jk7deBOKjwpW",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "True\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "5. Generate a Number Sequence\n",
+        "Generate the following sequence until the value exceeds 100. Every new number is twice\n",
+        "the previous number.\n",
+        "Input:\n",
+        "number = 2\n",
+        "limit = 100\n",
+        "Expected Output:\n",
+        "2 4 8 16 32 64\n",
+        "Concepts: Multiplication-based variable updating, while condition.\n",
+        "Hint: Multiply the variable by 2 instead of incrementing it by 1."
+      ],
+      "metadata": {
+        "id": "03DCyzTUlvJ6"
+      },
+      "id": "03DCyzTUlvJ6"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "number = 2\n",
+        "limit = 100\n",
+        "while number < limit:\n",
+        "\n",
+        "  print(number,end=\" \")\n",
+        "  number *= 2\n"
+      ],
+      "metadata": {
+        "id": "UA675msUlwKu",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "0cb1ef4e-8019-4eac-aa93-cf5323f12f15"
+      },
+      "id": "UA675msUlwKu",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "2 4 8 16 32 64 "
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# Python **List Comprehension**— 15 Practice Questions"
+      ],
+      "metadata": {
+        "id": "zbCf8nDMO45t"
+      },
+      "id": "zbCf8nDMO45t"
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Easy Level (1–8)\n",
+        "1. Positive Even Numbers\n",
+        "Extract numbers that are positive and even.\n",
+        "Input\n",
+        "numbers = [-10, 15, 20, -8, 30, 0, 42, 9]\n",
+        "Expected Output\n",
+        "[20, 30, 42]\n",
+        "Concepts: Comparison and modulus operators."
+      ],
+      "metadata": {
+        "id": "OQT_HB4DPbKP"
+      },
+      "id": "OQT_HB4DPbKP"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "numbers = [-10, 15, 20, -8, 30, 0, 42, 9]\n",
+        "result = [num for num in numbers if num > 0 and num % 2 == 0]\n",
+        "result"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "UFmOX0wEPp62",
+        "outputId": "c6e120ca-4d0f-4147-a2da-867234e8891c"
+      },
+      "id": "UFmOX0wEPp62",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[20, 30, 42]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 14
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "2. Numbers Within a Range\n",
+        "Extract numbers greater than 20 and smaller than 60.\n",
+        "Input\n",
+        "numbers = [10, 25, 30, 65, 45, 60, 55, 80]\n",
+        "Expected Output\n",
+        "[25, 30, 45, 55]\n",
+        "Concepts: Comparison operators."
+      ],
+      "metadata": {
+        "id": "dT5MUpwjQcdJ"
+      },
+      "id": "dT5MUpwjQcdJ"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "numbers = [10, 25, 30, 65, 45, 60, 55, 80]\n",
+        "result = [num for num in numbers if num > 20 if num < 60]\n",
+        "result"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "BuAGR0DDQ1Ro",
+        "outputId": "82a9357e-a1da-4095-81a9-f184859d43f4"
+      },
+      "id": "BuAGR0DDQ1Ro",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[25, 30, 45, 55]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 15
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "3. Numbers Divisible by 3 and 5\n",
+        "Extract numbers that are divisible by both 3 and 5.\n",
+        "Input\n",
+        "numbers = [10, 15, 20, 30, 45, 50, 60, 75]\n",
+        "Expected Output\n",
+        "[15, 30, 45, 60, 75]\n",
+        "Concepts: Modulus operator."
+      ],
+      "metadata": {
+        "id": "SL-lIDzSRKL4"
+      },
+      "id": "SL-lIDzSRKL4"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "numbers = [10, 15, 20, 30, 45, 50, 60, 75]\n",
+        "result = [i for i in numbers if i % 3 == 0 and  i % 5 == 0]\n",
+        "result"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "SLKBK4FZRRGa",
+        "outputId": "89ea2bf9-f0a6-439b-eded-2733f110de6f"
+      },
+      "id": "SLKBK4FZRRGa",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[15, 30, 45, 60, 75]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 17
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "4. Filter Student Names\n",
+        "Extract names that start with \"A\" and contain more than four characters.\n",
+        "Input\n",
+        "names = [\"Amit\", \"Anjali\", \"Rahul\", \"Akash\", \"Ajay\", \"Anushka\"]\n",
+        "Expected Output\n",
+        "['Anjali', 'Akash', 'Anushka']\n",
+        "Concepts: startswith(), len()."
+      ],
+      "metadata": {
+        "id": "Y3sHgqI-SGGU"
+      },
+      "id": "Y3sHgqI-SGGU"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "names = [\"Amit\", \"Anjali\", \"Rahul\", \"Akash\", \"Ajay\", \"Anushka\"]\n",
+        "result = [i for i in names if i.startswith(\"A\") and len(i)>4]\n",
+        "result"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "L_Ht2VbvSIG3",
+        "outputId": "735e1277-32a8-4757-8cbb-90e6f54b39dc"
+      },
+      "id": "L_Ht2VbvSIG3",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "['Anjali', 'Akash', 'Anushka']"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 19
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Extract student names whose marks are greater than or equal to 35 and less than 75.\n",
+        "Input\n",
+        "students = {\n",
+        "\"Rahul\": 25,\n",
+        "\"Priya\": 65,\n",
+        "\"Sumit\": 85,\n",
+        "\"Amit\": 35,\n",
+        "\"Sneha\": 70\n",
+        "}\n",
+        "Expected Output\n",
+        "['Priya', 'Amit', 'Sneha']\n",
+        "\n",
+        "\n",
+        "Concepts: Dictionary items(), comparison operators."
+      ],
+      "metadata": {
+        "id": "7QWqkLzESqA3"
+      },
+      "id": "7QWqkLzESqA3"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "students = {\n",
+        "\"Rahul\": 25,\n",
+        "\"Priya\": 65,\n",
+        "\"Sumit\": 85,\n",
+        "\"Amit\": 35,\n",
+        "\"Sneha\": 70\n",
+        "}\n",
+        "\n",
+        "result = [i for i,j in students.items() if j >= 35 and j < 75 ]\n",
+        "result"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "9kZkZBM4TENY",
+        "outputId": "29b8bd24-aeb5-4332-c3ec-1ae4c741281f"
+      },
+      "id": "9kZkZBM4TENY",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "['Priya', 'Amit', 'Sneha']"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 26
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# Python **List Comprehension** — 15 Medium-Level Practice Questions"
+      ],
+      "metadata": {
+        "id": "TtF4ky8vu7GH"
+      },
+      "id": "TtF4ky8vu7GH"
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "1. Online Shopping Cart\n",
+        "Calculate the total price of each product. Return only products whose total price exceeds\n",
+        "₹2,000.\n",
+        "Input\n",
+        "products = [\"Mouse\", \"Keyboard\", \"Monitor\", \"USB\", \"Headphone\"]\n",
+        "prices = [500, 1500, 8000, 300, 1200]\n",
+        "quantity = [2, 3, 1, 5, 2]\n",
+        "Expected Output\n",
+        "[('Keyboard', 4500), ('Monitor', 8000), ('Headphone', 2400)]\n",
+        "Concepts: zip(), multiplication, if."
+      ],
+      "metadata": {
+        "id": "urE6mbGbvBaV"
+      },
+      "id": "urE6mbGbvBaV"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "products = [\"Mouse\", \"Keyboard\", \"Monitor\", \"USB\", \"Headphone\"]\n",
+        "prices = [500, 1500, 8000, 300, 1200]\n",
+        "quantity = [2, 3, 1, 5, 2]\n",
+        "result = [(p,i*j)for p,i,j in zip(products,prices, quantity) if i*j > 2000]\n",
+        "result"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "vdn59uXAvGww",
+        "outputId": "dc463ffa-7618-4f50-befc-796dfd26c9ce"
+      },
+      "id": "vdn59uXAvGww",
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "[('Keyboard', 4500), ('Monitor', 8000), ('Headphone', 2400)]"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 8
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "display_name": "Python 3",
+      "name": "python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
